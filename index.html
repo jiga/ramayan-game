@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071224" />
+    <title>Ramayan</title>
+    <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=bow-up" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main id="menu" hidden>
+      <button id="open-world">‹ Journey</button>
+      <div id="embers" aria-hidden="true"></div>
+      <div class="mast">
+        <div id="crown" aria-hidden="true"></div>
+        <h1>Ramayan</h1>
+        <div class="byline">Choose your adventure</div>
+      </div>
+      <nav id="chapters" aria-label="Adventures"></nav>
+      <div id="choose-route">
+        <button id="open-epic" class="action"></button>
+        <button id="journey">
+          Play all three
+          <svg aria-hidden="true" viewBox="0 0 52 16">
+            <path
+              d="M1 8h47m-6-6 8 6-8 6m-31-6-6-5m6 5-6 5m12-5-6-5m6 5-6 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+          </svg>
+        </button>
+        <button type="button" id="open-credits" data-credits aria-controls="credits">Credits</button>
+      </div>
+    </main>
+    <section id="epic" hidden aria-label="Story mode"></section>
+    <section id="stage" hidden aria-label="Game">
+      <canvas id="world" tabindex="-1"></canvas>
+      <div id="hud">
+        <div class="goal">
+          <strong id="goal"></strong><small id="detail"></small>
+          <div id="meter" hidden><div></div></div>
+        </div>
+        <div id="flash"></div>
+        <div id="hint"></div>
+      </div>
+      <div id="left">
+        <button id="home" class="tool" aria-label="Adventures" title="Adventures"></button>
+        <button id="angle" class="tool" aria-label="Change camera" title="Change camera (C)"></button>
+        <button id="pause" class="tool" aria-label="Pause" title="Pause (P)"></button>
+      </div>
+      <div id="curtain" hidden>
+        <section id="panel" role="dialog" aria-modal="true" aria-labelledby="result">
+          <div id="motif"></div>
+          <div id="chapter"></div>
+          <h2 id="result"></h2>
+          <p id="description"></p>
+          <div id="picture" hidden>
+            <button id="resolution" title="Switch resolution (N)">
+              <span id="quality">Native</span>
+              <strong id="dimensions"></strong>
+            </button>
+            <button id="bounce" title="Toggle reflected light (G)">
+              <span>Bounced light</span>
+              <strong id="illumination">On</strong>
+            </button>
+          </div>
+          <button class="action" id="primary"></button>
+          <button class="secondary" id="retry">Restart</button>
+          <button class="secondary" id="leave">All adventures</button>
+          <button class="secondary" type="button" data-credits aria-controls="credits">Credits</button>
+        </section>
+      </div>
+      <div id="study" hidden>
+        <select id="inspection" aria-label="Rendering view">
+          <option value="scene">Final image</option>
+          <option value="depth">Depth</option>
+          <option value="normals">Surface normals</option>
+          <option value="ao">Occlusion</option>
+          <option value="bloom">Bloom</option>
+          <option value="motion">Motion</option>
+          <option value="light">Light shafts</option>
+        </select>
+        <button id="slow" title="Toggle slow motion" aria-label="Toggle slow motion">1×</button>
+      </div>
+      <div id="loading" role="status" hidden>
+        <span></span><strong></strong>
+        <p></p>
+        <progress id="loaded" aria-label="Scene loading progress" value="0" max="7" hidden></progress>
+        <div id="load-options">
+          <button id="cancel-load">Back</button>
+          <button id="reload">Reload</button>
+        </div>
+      </div>
+    </section>
+    <div id="tools">
+      <span id="notice" role="status"></span>
+      <button id="audio" class="tool" aria-label="Mute" title="Mute (M)"></button>
+      <button id="screen" class="tool" aria-label="Fullscreen" title="Fullscreen (F)"></button>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

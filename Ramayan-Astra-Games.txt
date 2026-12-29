@@ -1,0 +1,123 @@
+RAMAYAN
+Original prompt and selected exchanges with Codex
+https://ramayan-game.pages.dev/
+
+OPENING PROMPT
+
+create a ramayan themed game using gpt-6.3 astra. see this for existing games and learn from top games here https://astra-games.ycombinator.com/llms.txt
+make 1000x better game based on ramayan theme. show me some quick prototypes to choose from
+
+SELECTED TRANSCRIPT
+
+These excerpts keep the original wording and order. Notes in brackets describe the images. Private details and attachments are omitted.
+
+
+1. Three prototypes
+
+Codex
+1. Rama’s Bow — first-person archery with an engraved bow and destructible fireballs.
+2. Hanuman’s Leap — fly across the ocean toward Lanka, with animated cloth and dynamic reflections.
+3. Ram Setu — connect ancient stones and follow the vanaras across the bridge.
+
+Codex
+My pick is 2. The flight has the strongest sense of scale and motion. Which one should we take further?
+
+Creator
+how about all 3 , but graphics and physics is not good it must be 1000x better
+
+Codex
+The bow decided hits before the arrow arrived. Hanuman could snap to a gate. The bridge stones turned on a timer, regardless of weight.
+
+
+2. Rama’s bow
+
+Creator
+the bow direction physics seems odd.
+
+Codex
+The camera helped set the bow angle, so a shot could hit while the shaft looked wrong. I am moving that calculation to Rama’s hands and the arrow rest.
+
+[The reference painting shows Rama at full draw.]
+
+Creator
+Keep Rama fully 3D and match the painting as closely as possible
+
+Codex
+I compared 11 wrist angles. Turning the hand farther brought the thumb closer to the painting, but the string struck the wrist guard in 16 test poses. I kept the angle that cleared the string and gave the closest overall match across the hand and forearm.
+
+Creator
+bow top and bottom are not even
+
+Codex
+I measured the mismatch. The upper limb is 91.2 cm along its curve and the lower is 73.6 cm. I will rebuild them from one mirrored shape and check that both ends bend and return evenly.
+
+Codex
+The mirrored bow passed all 966 string-to-body checks. Its new angle made the arrow rest tilt into the shaft, so I gave the rest its own pivot. The feathers now clear it by about 2.2 mm in the release test.
+
+
+3. The 70-level campaign
+
+Creator
+make more levels for every major events in ramayana
+
+Codex
+I will give each event a task that fits the story. For example, you will track the golden deer, defend the sages’ ritual and carry the healing mountain.
+
+Creator
+btw for ram setu, can you make it so the correctly positioned stone shows raam marking (sanskrit)
+
+Codex
+The third bridge has two valid routes. I will make राम recognise both. A stone that sends the gold path into a dead end will stay unmarked.
+
+Codex
+राम now appears in gold on correctly oriented stones. I checked it on desktop and a phone-sized screen, including a wrong turn and a restart.
+
+Codex
+The first offline playthrough finished all 70 levels. It used 535 game inputs and 69 Next clicks, then confirmed all 70 wins after a reload.
+
+
+4. Crossing the bridge on foot
+
+Creator
+adapt this into a photorealistic, 3rd parson AAA-quality RPG graphics and game physics/cenamatography inspired by Elden Ring
+
+Codex
+I will build a third-person Ramayana RPG around Rama, with a camera behind him, free movement, deliberate combat and places you can explore. I will keep the 70-level campaign and राम stones available.
+
+Codex
+If you waited for the first stone to settle, its 9.6-centimetre rise could stop Rama. I will add a step check that requires enough flat stone for a foot, then test the crossing after a wait and a reload.
+
+Codex
+Rama can now wait on each stone, reload the game, and walk straight across the bridge in either direction.
+
+
+5. Hanuman
+
+Creator
+hanuman physic should be most powerful muscles and face graceful
+
+Codex
+I will give Hanuman the most powerful build in the cast, with broad shoulders, a deep chest and strong forearms. His expression will stay calm, with relaxed brows, soft eyes and a composed mouth.
+
+Codex
+The phone check showed Hanuman’s wider shoulders extending past both edges of the screen. I adjusted the conversation camera to fit his build and moved the dark fade below his hands.
+
+
+6. The last shot
+
+[A screenshot from the game shows Rama with his bow drawn under a full moon.]
+
+Creator
+use this for credits background?
+
+Codex
+Yes. I will use that moonlit full-draw shot for Credits.
+
+Creator
+animate it as well like ram using the bow
+
+Codex
+I will animate the shot with Rama’s actual 3D archery rig. The loop will show him draw, release and prepare the next arrow. I will render it ahead of time so the phone can play it behind the credits without running a second 3D world.
+
+Codex
+The draw hand and bow grip now return to the starting pose within about a millimetre in the test render.

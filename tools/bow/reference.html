@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rama’s draw · Ramayan</title>
+    <style>
+      @font-face {
+        font-family: Cinzel;
+        src: url(data:font/woff2;base64,FONT_FILE) format('woff2');
+        font-weight: 600;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --gold: #f3cc8a;
+        --ink: #070f1b;
+        --rule: #695843;
+        color: #f6edd9;
+        background: var(--ink);
+        font:
+          15px/1.42 system-ui,
+          sans-serif;
+      }
+      html {
+        min-height: 100%;
+        background: radial-gradient(ellipse at 50% 24%, #192d44, transparent 75%), var(--ink);
+      }
+      body {
+        display: grid;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        place-items: center;
+        padding: 12px 15px;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      main {
+        display: grid;
+        justify-items: center;
+        gap: 11px;
+        width: min(100%, max(340px, (100dvh - 158px) * 2/3));
+        max-width: 900px;
+      }
+      header,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 4px;
+      }
+      h1 {
+        font:
+          600 clamp(17px, 2.45dvh, 25px) / 1.15 Cinzel,
+          serif;
+        letter-spacing: 0.025em;
+        margin: 0;
+      }
+      a {
+        color: var(--gold);
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        padding: 10px 0 10px 8px;
+      }
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      figure {
+        --edge: 50%;
+        width: min(100%, (100dvh - 158px) * 2/3, 900px);
+        aspect-ratio: 2/3;
+        position: relative;
+        margin: 0;
+        isolation: isolate;
+        box-shadow: 0 18px 55px #0007;
+        outline: 1px solid var(--rule);
+      }
+      img,
+      canvas,
+      input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        pointer-events: none;
+      }
+      #original {
+        clip-path: inset(0 calc(100% - var(--edge)) 0 0);
+      }
+      figure[data-view='original'] {
+        --edge: 100% !important;
+      }
+      figure[data-view='game'] {
+        --edge: 0% !important;
+      }
+      #difference {
+        visibility: hidden;
+      }
+      figure[data-view='difference'] #difference {
+        visibility: visible;
+      }
+      figure[data-view='difference'] {
+        cursor: crosshair;
+      }
+      #rail {
+        height: 100%;
+        width: 2px;
+        background: #fff0c7;
+        position: absolute;
+        top: 0;
+        left: var(--edge);
+        transform: translateX(-50%);
+        box-shadow: 0 0 4px #000a;
+        pointer-events: none;
+      }
+      #rail svg {
+        position: absolute;
+        left: 50%;
+        top: 61%;
+        width: 35px;
+        height: 35px;
+        transform: translate(-50%, -50%);
+        filter: drop-shadow(0 2px 6px #000a);
+      }
+      figure:not([data-view='split']) #rail {
+        display: none;
+      }
+      input {
+        opacity: 0;
+        margin: 0;
+        pointer-events: auto;
+        cursor: ew-resize;
+        touch-action: none;
+      }
+      input:disabled {
+        pointer-events: none;
+      }
+      figure:focus-within,
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+      button {
+        appearance: none;
+        color: #d0d8e3;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        font:
+          600 13px/1.2 system-ui,
+          sans-serif;
+        background: none;
+        padding: 10px 3px;
+        min-height: 38px;
+      }
+      button:hover {
+        color: white;
+      }
+      button[aria-pressed='true'] {
+        color: var(--gold);
+        border-bottom-color: var(--gold);
+      }
+      p {
+        color: #bac6d6;
+        font-size: 12px;
+        margin: 0;
+        text-align: center;
+        min-height: 18px;
+        font-variant-numeric: tabular-nums;
+      }
+      @media (max-width: 355px) {
+        body {
+          padding-inline: 8px;
+        }
+        button {
+          font-size: 12px;
+        }
+        p {
+          font-size: 11px;
+        }
+      }
+      @media (max-height: 535px) and (min-aspect-ratio: 1/1) {
+        main {
+          width: min(100%, 725px);
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: auto auto auto;
+          align-items: center;
+          gap: 10px 24px;
+        }
+        figure {
+          grid-row: 1/4;
+          grid-column: 1;
+          width: min(100%, (100dvh - 26px) * 2/3);
+          justify-self: end;
+        }
+        header,
+        nav,
+        p {
+          grid-column: 2;
+        }
+        header {
+          align-self: end;
+          flex-wrap: wrap;
+        }
+        nav {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        p {
+          align-self: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Rama’s draw</h1>
+        <a href="index.html#bow">Play <span aria-hidden="true">↗</span></a>
+      </header>
+      <figure data-view="split" aria-label="Original painting and game frame at full draw">
+        <img
+          id="game"
+          width="900"
+          height="1350"
+          alt="Full draw in the playable 3D scene"
+          src="data:image/png;base64,GAME_FILE"
+        />
+        <img
+          id="original"
+          width="900"
+          height="1350"
+          alt="Original painting of Rama with his bow"
+          src="data:image/webp;base64,ART_FILE"
+        />
+        <canvas
+          id="difference"
+          width="900"
+          height="1350"
+          aria-label="Absolute difference between corresponding pixels"
+        ></canvas>
+        <div id="rail">
+          <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="16.5" stroke="#ffe8ac" fill="#091427" stroke-width="1.5" />
+            <path
+              d="M14 13l-5 5 5 5m8-10 5 5-5 5"
+              stroke="#ffe8ac"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <input id="split" type="range" min="0" max="1000" value="500" aria-label="Amount of the original painting" />
+      </figure>
+      <nav aria-label="Comparison">
+        <button data-select="original" aria-pressed="false">Painting</button>
+        <button data-select="split" aria-pressed="true">Compare</button>
+        <button data-select="game" aria-pressed="false">3D frame</button>
+        <button data-select="difference" aria-pressed="false">Difference</button>
+      </nav>
+      <p aria-live="polite">Drag to compare the painting on the left with the game.</p>
+    </main>
+    <script>
+      const stage = document.querySelector('figure')
+      const slider = document.querySelector('input')
+      const note = document.querySelector('p')
+      const buttons = document.querySelectorAll('button')
+      const labels = {
+        original: 'Original illustration  ·  900 × 1,350',
+        split: note.textContent,
+        game: 'Game capture  ·  900 × 1,350  ·  1.53 seconds',
+        difference: 'Black pixels match. Brighter pixels differ more.',
+      }
+      function position() {
+        const amount = Number(slider.value) / 10
+        stage.style.setProperty('--edge', amount + '%')
+        slider.setAttribute('aria-valuetext', amount + '% painting')
+      }
+      slider.addEventListener('input', position)
+      position()
+      let painted
+      async function difference() {
+        const images = Array.from(document.images)
+        await Promise.all(images.map((image) => image.decode()))
+        const canvas = document.querySelector('canvas')
+        const ctx = canvas.getContext('2d', { willReadFrequently: true })
+        const [game, painting] = images.map((image) => {
+          ctx.drawImage(image, 0, 0)
+          return ctx.getImageData(0, 0, canvas.width, canvas.height)
+        })
+        const frame = game.data.slice()
+        const a = game.data,
+          b = painting.data
+        let sum = 0,
+          exact = 0
+        for (let i = 0; i < a.length; i += 4) {
+          let delta = 0
+          for (let c = i; c < i + 3; c++) {
+            a[c] = Math.abs(a[c] - b[c])
+            delta += a[c]
+          }
+          if (delta === 0) exact++
+          sum += delta
+        }
+        ctx.putImageData(game, 0, 0)
+        canvas.dataset.matches = exact
+        canvas.dataset.mean = (sum / (canvas.width * canvas.height * 3)).toFixed(3)
+        const fmt = new Intl.NumberFormat('en-US')
+        labels.difference = fmt.format(exact) + ' of ' + fmt.format(a.length / 4) + ' pixels match. Point to inspect.'
+        const hex = (bytes, i) => '#' + ((1 << 24) + (bytes[i] << 16) + (bytes[i + 1] << 8) + bytes[i + 2]).toString(16).slice(1)
+        function inspect(event) {
+          if (stage.dataset.view !== 'difference') return
+          const bounds = canvas.getBoundingClientRect()
+          const pixel = (p, max) => Math.min(max - 1, Math.max(0, Math.floor(p * max)))
+          const x = pixel((event.clientX - bounds.left) / bounds.width, canvas.width)
+          const y = pixel((event.clientY - bounds.top) / bounds.height, canvas.height)
+          const i = 4 * (y * canvas.width + x)
+          note.textContent = '(' + x + ', ' + y + ')  ·  Art ' + hex(b, i) + '  ·  3D ' + hex(frame, i)
+        }
+        stage.addEventListener('pointermove', inspect)
+        stage.addEventListener('pointerdown', inspect)
+        stage.addEventListener('pointerleave', (event) => {
+          if (stage.dataset.view === 'difference' && event.pointerType === 'mouse') note.textContent = labels.difference
+        })
+      }
+      for (const button of buttons)
+        button.addEventListener('click', async () => {
+          const mode = button.dataset.select
+          if (mode === 'difference') await (painted ??= difference())
+          if (mode === 'split' && stage.dataset.view === 'split') {
+            slider.value = 500
+            position()
+          }
+          slider.disabled = mode !== 'split'
+          stage.dataset.view = mode
+          for (const other of buttons) other.setAttribute('aria-pressed', String(button === other))
+          note.textContent = labels[mode]
+        })
+      const initial = new URLSearchParams(location.search).get('view')
+      Array.from(buttons).find((button) => button.dataset.select === initial)?.click()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,505 @@
+/* Keep the route and its controls in place while Credits covers the screen. */
+#credits {
+  --paper: #fff3d6;
+  --edge: #d5a968;
+  --base: #070d17;
+  --line: #daaf6352;
+  --face: Cinzel, Title, Georgia, serif;
+  --left: max(16px, env(safe-area-inset-left));
+  --right: max(16px, env(safe-area-inset-right));
+  --top: max(12px, env(safe-area-inset-top));
+  --bottom: max(18px, env(safe-area-inset-bottom));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--base);
+  color: var(--paper);
+  font:
+    16px/1.4 Lato,
+    sans-serif;
+  touch-action: pan-y;
+}
+#credits::backdrop {
+  background: #070d17;
+}
+#credits [hidden] {
+  display: none !important;
+}
+#credits :is(a, button, summary):focus-visible {
+  outline: 2px solid #ffe59d;
+  outline-offset: 2px;
+}
+#credits a {
+  color: inherit;
+  text-decoration: none;
+}
+#credits :is(a, button, summary):hover {
+  color: #fff3c4;
+}
+#credits :is(button, a, summary) {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#credits :is(button, a) svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#credits .credit-top {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  padding: var(--top) var(--right) 8px var(--left);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(#03081299, transparent);
+  font: 600 14px var(--face);
+  text-shadow: 0 1px 5px #000;
+  letter-spacing: 0.14em;
+}
+#credits .credit-top button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #f5dda187;
+  border-radius: 50%;
+  background: #070d17b5;
+  color: var(--paper);
+}
+#credits .credit-top span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#credit-cover,
+#credit-sources {
+  height: 100%;
+  scroll-padding-top: calc(var(--top) + 60px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#credit-cover {
+  display: grid;
+  grid-template-rows: minmax(161px, 1fr) auto;
+  text-align: center;
+}
+.credit-banner {
+  grid-area: 1/1;
+  position: relative;
+  margin-bottom: -125px;
+  overflow: hidden;
+}
+.credit-banner :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+  pointer-events: none;
+}
+.credit-banner:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--base) 2%, #070d17d9 79px, #070d1775 132px, transparent 191px),
+    radial-gradient(ellipse at top, transparent 48%, #0c101b48);
+}
+.credit-copy {
+  grid-area: 2/1;
+  position: relative;
+  padding: 0 var(--right) var(--bottom) var(--left);
+  text-shadow: 0 2px 9px #130901;
+}
+.credit-sun {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: #f8d487;
+  filter: drop-shadow(0 1px 4px #130901);
+}
+.credit-sun svg {
+  width: 32px;
+  height: 32px;
+}
+.credit-sun:before,
+.credit-sun:after {
+  content: '';
+  height: 1px;
+  width: 80px;
+  background: linear-gradient(to right, transparent, currentColor);
+}
+.credit-sun:after {
+  transform: rotate(180deg);
+}
+#credits h2 {
+  margin: 0;
+  color: var(--paper);
+  font: 600 clamp(25px, 5.5vw, 37px) / 1.2 var(--face);
+  outline: none;
+}
+#credits .credit-copy h2 {
+  margin: 5px 0;
+  font:
+    700 clamp(34px, 10.8vw, 60px) / 1.14 Royal,
+    Georgia,
+    serif;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #ffe6a8;
+}
+.credit-copy p {
+  margin: 0;
+  color: #efdfc9;
+  font-size: 15px;
+}
+.credit-copy dl {
+  margin: clamp(15px, 2.3dvh, 25px) 0 0;
+}
+.credit-copy dt,
+#credit-sources h3 {
+  color: var(--edge);
+  font:
+    700 11px/1.5 Lato,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.credit-copy dd {
+  font-size: clamp(15px, 4.4vw, 18px);
+  line-height: 1.25;
+  margin: 3px 0 0;
+}
+.credit-copy dd:first-of-type {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  margin-top: 0;
+}
+.credit-copy dd + dt {
+  margin-top: clamp(10px, 1.6dvh, 18px);
+}
+#credit-advisory {
+  display: block;
+  margin: clamp(13px, 2dvh, 20px) auto;
+  font-size: 15px;
+  line-height: 1.3;
+  color: #f3cb86;
+}
+.credit-studio {
+  margin: auto;
+  width: min(100%, 365px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+}
+#credits .credit-studio a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 clamp(10px, 4vw, 20px);
+  min-height: 46px;
+  text-align: left;
+}
+#credits .credit-studio a:first-child {
+  padding-left: 0;
+}
+#credits .credit-studio a:first-child img {
+  width: clamp(84px, 26vw, 112px);
+  height: auto;
+}
+#credits .credit-studio a + a {
+  border-left: 1px solid var(--line);
+  padding-right: 0;
+}
+.credit-studio a + a img {
+  border-radius: 10px;
+  width: 41px;
+  height: 41px;
+}
+.credit-studio span {
+  font-weight: 700;
+  line-height: 1.25;
+  font-size: 17px;
+}
+#credits .credit-studio svg {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-left: 3px;
+  color: #eec887;
+}
+.credit-studio small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #dfd8c9;
+  margin-top: 2px;
+}
+#credit-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 44px;
+  color: #f1d6a5;
+  font-size: 15px;
+  margin: 6px auto 0;
+}
+#credit-sources {
+  text-align: left;
+  padding: calc(var(--top) + 72px) max(var(--right), calc(50% - 439px)) var(--bottom)
+    max(var(--left), calc(50% - 439px));
+  background: radial-gradient(ellipse at 50% -36%, #50311e75, transparent 62%);
+}
+#credits:has(#credit-sources:not([hidden])) .credit-top {
+  background: var(--base);
+  border-bottom: 1px solid #e2b77335;
+}
+#credit-sources .credit-columns {
+  display: grid;
+  gap: 0 60px;
+}
+#credit-sources .credit-columns > div {
+  min-width: 0;
+}
+#credit-sources h3 {
+  margin: 25px 0 7px;
+}
+#credit-sources p {
+  font-size: 17px;
+  line-height: 1.47;
+  margin: 8px 0;
+}
+#credit-sources a {
+  border-bottom: 1px solid #ecc68269;
+}
+#credit-sources small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  color: #d3ccbf;
+}
+#credit-sources summary {
+  color: #f0ce96;
+  padding: 13px 0;
+  min-height: 44px;
+}
+#credit-sources details {
+  border-block: 1px solid var(--line);
+  margin-top: 14px;
+}
+#credit-sources details p {
+  font-size: 15px;
+  margin: 5px 0 14px;
+}
+#credit-sources pre {
+  font:
+    14px/1.5 Lato,
+    sans-serif;
+  color: #dfd9cd;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+@media (min-width: 810px) {
+  #credit-sources .credit-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  #credit-cover {
+    grid-template-rows: 1fr;
+    grid-template-columns: 50% 1fr;
+  }
+  .credit-banner {
+    grid-area: 1/1/2/3;
+    margin: 0 0 0 32%;
+  }
+  .credit-banner :is(img, video) {
+    object-position: 68% 26%;
+  }
+  .credit-banner:after {
+    background:
+      linear-gradient(90deg, var(--base), #070d17ab 14%, #070d171c 30%, transparent 45%),
+      linear-gradient(transparent 70%, #07101ca6);
+  }
+  .credit-copy {
+    grid-area: 1/1;
+    align-self: center;
+    padding-top: calc(var(--top) + 36px);
+    padding-right: 4px;
+  }
+}
+@media (max-height: 720px), (max-width: 360px) {
+  .credit-copy dl {
+    margin-top: 10px;
+  }
+  .credit-copy dd {
+    margin-top: 2px;
+    font-size: 15px;
+  }
+  .credit-copy dd:first-of-type {
+    font-size: 23px;
+  }
+  .credit-copy dd + dt {
+    margin-top: 6px;
+  }
+  #credit-advisory {
+    margin-block: 10px;
+    font-size: 14px;
+  }
+  .credit-copy dt {
+    font-size: 10px;
+  }
+  .credit-sun svg {
+    width: 26px;
+    height: 26px;
+  }
+  #credits .credit-copy h2 {
+    font-size: 35px;
+  }
+  .credit-copy p {
+    font-size: 14px;
+  }
+  .credit-studio {
+    padding-block: 9px;
+  }
+  #credits .credit-studio a {
+    padding-inline: 10px;
+    gap: 7px;
+  }
+  .credit-studio span {
+    font-size: 15px;
+  }
+  .credit-studio small {
+    font-size: 12px;
+  }
+  .credit-studio a + a img {
+    width: 35px;
+    height: 35px;
+  }
+  #credit-more {
+    margin-top: 1px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 515px) and (orientation: landscape) {
+  #credit-cover {
+    grid-template-columns: max(50%, 318px) 1fr;
+  }
+  .credit-copy {
+    padding-top: calc(var(--top) + 29px);
+    padding-bottom: max(3px, env(safe-area-inset-bottom));
+  }
+  #credits .credit-copy h2 {
+    font-size: 28px;
+    margin: 1px 0;
+  }
+  .credit-sun {
+    display: none;
+  }
+  .credit-copy dl {
+    margin-top: 10px;
+  }
+  .credit-copy dd {
+    margin-top: 1px;
+    font-size: 14px;
+  }
+  .credit-copy dd:first-of-type {
+    font-size: 20px;
+  }
+  .credit-copy dd + dt {
+    margin-top: 3px;
+  }
+  #credit-advisory {
+    margin-block: 7px;
+  }
+  .credit-studio {
+    padding-block: 5px;
+  }
+  .credit-studio small {
+    font-size: 11px;
+  }
+  #credits .credit-studio a:first-child img {
+    width: 85px;
+  }
+}
+@media (max-height: 405px) and (orientation: landscape) {
+  .credit-copy {
+    padding-top: var(--top);
+  }
+  .credit-copy dl {
+    margin-top: 6px;
+  }
+  .credit-copy dt:first-child,
+  .credit-copy dd:first-of-type {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 3px;
+  }
+  .credit-studio {
+    padding-block: 3px;
+  }
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  .credit-banner:after {
+    background:
+      linear-gradient(90deg, var(--base), #070d17b3 23%, transparent 54%), linear-gradient(transparent 70%, #07101ca6);
+  }
+}
+@media (max-width: 570px) and (orientation: landscape) {
+  .credit-banner {
+    margin-left: 224px;
+  }
+}
+
+#credits #credit-motion {
+  margin-left: auto;
+  margin-right: 8px;
+}
+#credits #credit-music svg,
+#credits #credit-motion svg {
+  width: 21px;
+  height: 21px;
+}
+@media (max-height: 515px) and (orientation: landscape) {
+  #credits .credit-top span {
+    display: none;
+  }
+}
+@media (max-height: 684px) and (orientation: portrait) {
+  .credit-banner {
+    margin-bottom: -94px;
+  }
+  .credit-banner :is(img, video) {
+    object-position: 50% 39%;
+  }
+  .credit-banner:after {
+    background: linear-gradient(0deg, var(--base), #070d17ce 61px, transparent 137px);
+  }
+}
+@media (max-width: 360px) {
+  #credits .credit-top button {
+    width: 36px;
+    height: 36px;
+  }
+}

@@ -1,0 +1,1269 @@
+body[data-game='rpg'] {
+  --tools-top: max(17px, env(safe-area-inset-top) + 5px);
+  --tools-right: max(18px, env(safe-area-inset-right) + 5px);
+}
+#realm {
+  --text: #f7ebcf;
+  --shine: #efc784;
+  --edge: #dcc18978;
+  --side: max(env(safe-area-inset-left), env(safe-area-inset-right));
+  --ofs: max(clamp(20px, 3vw, 72px), var(--side) + 15px);
+  --top: max(21px, env(safe-area-inset-top) + 10px);
+  --bottom: max(26px, env(safe-area-inset-bottom) + 15px);
+  position: fixed;
+  inset: 0;
+  color: var(--text);
+  font-family: Lato, 'Noto Serif Devanagari', sans-serif;
+  text-shadow:
+    0 2px 5px #000,
+    0 1px 13px #100800;
+  pointer-events: none;
+  font-size: clamp(14px, 1.18vw, 21px);
+  touch-action: none;
+}
+#realm button {
+  pointer-events: auto;
+  text-shadow: inherit;
+  touch-action: none;
+}
+body[data-game='rpg'] #world {
+  cursor: grab;
+}
+body[data-game='rpg'] #world:active {
+  cursor: grabbing;
+}
+body[data-game='rpg'] #hud,
+body[data-game='rpg'] #left {
+  display: none;
+}
+body[data-game='rpg'] #tools {
+  top: var(--tools-top);
+  right: var(--tools-right);
+  gap: 7px;
+  z-index: 3;
+}
+body[data-game='rpg'] .tool,
+#realm .navigation button {
+  background: #0d0e0f5e;
+  border-color: #ffebbe42;
+  color: var(--pale);
+  width: 37px;
+  height: 37px;
+  box-shadow: 0 0 16px #120d0838;
+}
+body[data-game='rpg'] .tool svg {
+  width: 17px;
+  height: 17px;
+}
+#realm .realm-menu {
+  position: absolute;
+  inset: 0;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+  background: linear-gradient(90deg, #040b10f4, #0b0e10db 28%, #0b0e1044 61%, transparent 90%);
+}
+#realm .menu-copy {
+  width: clamp(360px, 34vw, 680px);
+  margin-left: 7vw;
+  max-height: calc(100dvh - 6vh);
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 14px;
+}
+#realm .menu-copy h2 {
+  font: 600 clamp(31px, 3.22vw, 68px) / 1.1 Cinzel;
+  color: #fff2d4;
+  margin: 12px 0 19px;
+}
+#realm .overline {
+  font: 600 clamp(12px, 1.03vw, 20px) / 1.3 Cinzel;
+  color: var(--shine);
+  letter-spacing: 0.121em;
+  text-transform: uppercase;
+}
+#realm .menu-copy p {
+  line-height: 1.54;
+  max-width: 34em;
+  text-wrap: pretty;
+  color: #ffefdb;
+  margin: 0.36em 0 1.5em;
+}
+#realm .choice {
+  display: flex;
+  align-items: center;
+  position: relative;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  gap: 14px;
+  font: 600 clamp(15px, 1.38vw, 25px) / 1.24 Cinzel;
+  letter-spacing: 0.027em;
+  border-block: 1px solid transparent;
+  min-height: clamp(46px, 6.7dvh, 76px);
+  padding: 0.58em 1.45em;
+}
+#realm .choice b {
+  font-weight: 600;
+}
+#realm .choice small {
+  font:
+    400 0.8em Lato,
+    sans-serif;
+  color: #eed9b5;
+  letter-spacing: 0.02em;
+}
+#realm .choice:focus-visible {
+  outline: 1px solid #b79553;
+  outline-offset: 0;
+}
+#realm .choice:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  position: absolute;
+  left: 0.26em;
+  top: 50%;
+  background: var(--shine);
+  transform: translateY(-50%) rotate(45deg);
+  opacity: 0;
+  box-shadow:
+    0 0 13px #ffb444,
+    0 0 3px #fdb747;
+}
+#realm .choice:not(:disabled):hover,
+#realm .choice:focus-visible,
+#realm
+  .menu-copy:not(:has(button:hover, button:focus-visible))
+  .choice:first-of-type:not(:disabled, [data-link='back']) {
+  background: linear-gradient(90deg, #c1862400, #c1862424 9%, #ffd5772e 45%, transparent);
+  border-image: linear-gradient(90deg, transparent, #b78a48, transparent) 1;
+  color: #ffdf9d;
+}
+#realm .choice:not(:disabled):hover:before,
+#realm .choice:focus-visible:before,
+#realm
+  .menu-copy:not(:has(button:hover, button:focus-visible))
+  .choice:first-of-type:not(:disabled, [data-link='back']):before {
+  opacity: 1;
+}
+#realm .choice:disabled {
+  color: #9b9589;
+  cursor: default;
+}
+#realm .choice:disabled small {
+  color: #918d88;
+}
+#realm .title-crest,
+#realm .title-script {
+  text-align: center;
+}
+#realm .title-crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+#realm .title-crest::before,
+#realm .title-crest::after {
+  content: '';
+  height: 1px;
+  flex: 0.33;
+  background: linear-gradient(90deg, transparent, #f2c572c4);
+}
+#realm .title-crest::after {
+  transform: rotate(180deg);
+}
+#realm .title-crest svg {
+  width: min(6.22vw, 10dvh);
+  color: #ffde91;
+  filter: drop-shadow(0 0 18px #ebb34c8f);
+}
+#realm .title-script {
+  font: 700 min(2.328vw, 4.7dvh) 'Noto Serif Devanagari';
+  letter-spacing: 0.115em;
+  color: #f0be61;
+  margin: 1.3dvh 0 0.284em;
+}
+#realm[data-view='title'] .realm-menu {
+  background:
+    linear-gradient(90deg, #02060aea, #060c12b3 29%, #0a14191a 62%, transparent 74%),
+    linear-gradient(0deg, #04070a88, transparent 33%);
+}
+#realm[data-view='title'] .menu-copy {
+  width: min(50vw, 97dvh);
+  margin: 0 0 0 2.61vw;
+  overflow: visible;
+}
+#realm[data-view='title'] h1 {
+  margin: 0 auto 5.2dvh;
+  padding: 0;
+  text-shadow: none;
+  font:
+    700 min(7vw, 13.52dvh) / 1.05 Royal,
+    serif;
+  text-transform: uppercase;
+  letter-spacing: 0.036em;
+  background: linear-gradient(3deg, #8e5b2e 5%, #f6d081 32%, #fff5ce 53%, #edcd8d 72%, #ffc25d 96%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 2px #110a05a0);
+}
+#realm[data-view='title'] nav {
+  width: clamp(278px, 26vw, 500px);
+  margin: auto;
+}
+#realm[data-view='title'] .choice {
+  min-height: clamp(44px, 6.75dvh, 74px);
+  font-size: clamp(16px, min(1.51vw, 3.1dvh), 28px);
+  padding: 0.501em 1em 0.501em 1.524em;
+}
+#realm[data-view='title'] .choice:first-child {
+  letter-spacing: 0.04em;
+}
+#realm[data-view='title'] .choice:focus-visible {
+  outline: 0;
+}
+#realm .title-age {
+  position: fixed;
+  right: var(--tools-right);
+  bottom: max(4px, 2dvh, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: #ffdf9d;
+}
+#realm .title-age span {
+  border: 1px solid #efc784b3;
+  border-radius: 5px;
+  background: #070d17c9;
+  padding: 4px 7px;
+  font:
+    700 clamp(16px, 1.32vw, 23px) / 1.15 Lato,
+    sans-serif;
+}
+#realm .title-age:is(:hover, :focus-visible) span {
+  border-color: currentColor;
+  background: #332412;
+}
+#realm .story-scroll {
+  max-height: 48dvh;
+  overflow: auto;
+  border-bottom: 1px solid #d495404d;
+  margin-bottom: 0.63em;
+  scrollbar-color: #a18043 #060e13;
+}
+#realm .howto > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: clamp(28px, 4.35dvh, 52px);
+  border-bottom: 1px solid #f9c45c26;
+}
+#realm .howto b {
+  font-weight: 400;
+  color: var(--shine);
+}
+#realm .howto + p {
+  margin: 1.136em 0;
+  color: #eadac3;
+  font-size: 0.9em;
+}
+#realm .rpg-map {
+  display: flex;
+  align-items: center;
+  gap: 1.38em;
+  background: radial-gradient(#7051384f, transparent);
+  border-block: 1px solid #b88e464a;
+  margin-bottom: 1.42em;
+}
+#realm .realm-chart {
+  width: 56%;
+  max-height: 42dvh;
+}
+#realm .map-key {
+  display: grid;
+  gap: 0.947em;
+  font-size: 0.93em;
+}
+#realm .map-key span:before {
+  display: inline-block;
+  content: '';
+  height: 0.53em;
+  width: 0.53em;
+  border-radius: 50%;
+  background: var(--shine);
+  margin-right: 0.7em;
+}
+#realm .map-key span:first-child:before {
+  background: #a7d6ff;
+}
+#realm .map-key span:nth-child(2):before {
+  background: #ffc859;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+#realm .map-key span:last-child:before {
+  background: #79cf9b;
+}
+#realm:is([data-view='fallen'], [data-view='pass'], [data-view='ending']) .realm-menu {
+  justify-content: center;
+  align-items: flex-end;
+  background: linear-gradient(transparent 33%, #040709e8 93%);
+}
+#realm:is([data-view='fallen'], [data-view='pass'], [data-view='ending']) .menu-copy {
+  margin: 0 0 2.91dvh;
+  text-align: center;
+  width: min(726px, 92vw);
+}
+#realm:is([data-view='fallen'], [data-view='pass'], [data-view='ending']) p {
+  margin: 0.52em auto 1.22em;
+  max-width: 32em;
+  text-wrap: balance;
+}
+#realm:is([data-view='fallen'], [data-view='pass'], [data-view='ending']) .choice {
+  width: auto;
+  display: inline-flex;
+  margin: 0 0.16em;
+}
+#realm[data-view='fallen'] .menu-copy h2 {
+  color: #fba779;
+}
+#realm .field-ui,
+#realm .wounds {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#020a1291, transparent 18%, transparent 76%, #020a1247);
+}
+#realm .wounds {
+  background: radial-gradient(transparent 27%, #a90505d4);
+  opacity: 0;
+}
+#realm .field-ui > div {
+  position: absolute;
+}
+#realm .condition {
+  top: var(--top);
+  left: var(--ofs);
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+#realm .sigil {
+  position: relative;
+  width: clamp(43px, 5.32vw, 79px);
+  filter: drop-shadow(0 1px 3px #140f06);
+}
+#realm .sigil svg {
+  width: 100%;
+  color: #f3c675;
+}
+#realm .sigil span {
+  position: absolute;
+  inset: 28%;
+  display: grid;
+  place-items: center;
+  background: #1d211d;
+  color: #ffe9b6;
+  border-radius: 99px;
+  border: 1px solid #c6aa6a;
+  font: 600 clamp(12px, 1.123vw, 22px) Cinzel;
+}
+#realm .rpg-bar {
+  width: 100%;
+  height: clamp(7px, 0.79vw, 13px);
+  background: linear-gradient(#080709e0, #22191fcc);
+  padding: 1px;
+  border: 1px solid #ebc4818a;
+  box-shadow: 0 1px 4px #03070b78;
+  transform: skewX(-14deg);
+}
+#realm .rpg-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#f7856e, #b52823 48%, #79190c);
+  transform: scaleX(var(--fill, 1));
+  transform-origin: left center;
+}
+#realm .vitals {
+  width: clamp(138px, 17.68vw, 344px);
+  display: grid;
+  gap: 5px;
+  position: relative;
+}
+#realm [data-stat='Stamina'] {
+  width: 81%;
+  height: clamp(6px, 0.67vw, 11px);
+}
+#realm [data-stat='Stamina'] i {
+  background: linear-gradient(#b8d47c, #71994e 40%, #4d6f36);
+}
+#realm .numbers {
+  font: 700 12px Lato;
+  letter-spacing: 0.09em;
+  color: #f8e7cd;
+  position: absolute;
+  top: -1.5em;
+}
+#realm .objective {
+  top: calc(var(--top) + clamp(56px, 5.94vw, 91px));
+  left: calc(var(--ofs) + 0.45em);
+  display: grid;
+  gap: 0.25em;
+  max-width: 34vw;
+  transition: opacity 0.22s;
+}
+#realm .objective span {
+  font: 600 1em/1.125 Cinzel;
+  letter-spacing: 0.03em;
+}
+#realm .objective b {
+  font: 400 0.897em/1.36 Lato;
+  color: var(--shine);
+}
+#realm.in-combat .objective {
+  opacity: 0;
+}
+#realm .beacon {
+  top: calc(var(--top) + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #ffe4a7;
+  font: 600 0.92em Cinzel;
+  filter: drop-shadow(0 2px 3px #0b0a09);
+}
+#realm .azimuth {
+  width: clamp(142px, 22vw, 455px);
+  height: 18px;
+  position: relative;
+}
+#realm .azimuth:before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffdda0, transparent);
+}
+#realm .azimuth i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border: 4px solid transparent;
+  border-top: 5px solid #fff1c0;
+  transform: translateX(-50%);
+}
+#realm .azimuth b {
+  position: absolute;
+  top: calc(50% - 4px);
+  left: 50%;
+  transform: rotate(45deg);
+  margin-left: -4px;
+  width: 8px;
+  height: 8px;
+  background: #ffce6e;
+  box-shadow:
+    0 0 2px #5d2f12,
+    0 0 5px #ffceb0;
+  outline: 1px solid #ffe4a7;
+  outline-offset: 1.4px;
+}
+#realm .navigation {
+  position: fixed;
+  top: var(--tools-top);
+  right: calc(var(--tools-right) + 88px);
+  display: flex;
+  gap: 7px;
+}
+#realm .navigation button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+}
+#realm .navigation svg {
+  width: 18px;
+  height: 18px;
+}
+#realm .rpg-place {
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+#realm .rpg-place small {
+  font: 600 0.899em Cinzel;
+  color: #ffdda1;
+  letter-spacing: 0.162em;
+  text-transform: uppercase;
+}
+#realm .rpg-place strong {
+  display: block;
+  letter-spacing: 0.077em;
+  line-height: 1.5;
+  font: 600 clamp(26px, 3.198vw, 62px) Cinzel;
+  width: max-content;
+}
+#realm .rpg-place:after {
+  content: '';
+  display: block;
+  width: 118%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffdfa6, transparent);
+  margin-left: -9%;
+}
+#realm .bottom-belt {
+  left: var(--ofs);
+  bottom: var(--bottom);
+  display: flex;
+  align-items: center;
+  gap: 1.6em;
+  font-family: Cinzel;
+  font-weight: 600;
+  color: #ffdb9b;
+}
+#realm .bottom-belt > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#realm .bottom-belt svg {
+  width: 2.13em;
+  filter: drop-shadow(0 2px 3px #151211);
+}
+#realm kbd {
+  font: 700 0.825em Lato;
+  border: 1px solid #fce6ad97;
+  color: #fff0d6;
+  padding: 0.24em 0.452em;
+  border-radius: 3px;
+  background: #16100985;
+}
+#realm .action-near,
+#realm .event-label,
+#realm .learn {
+  position: absolute;
+  left: 50%;
+  bottom: 11.4%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 68vw;
+  text-align: center;
+}
+#realm .action-near {
+  font: 600 1.1em Cinzel;
+  background: linear-gradient(90deg, transparent, #090d11dd 18%, #090d11ee 82%, transparent);
+  padding: 0.63em 2.67em;
+  min-height: 43px;
+  border-block: 1px solid;
+  border-image: linear-gradient(90deg, transparent, #b8a479, transparent) 1;
+}
+#realm .action-near kbd {
+  margin-right: 0.82em;
+}
+#realm .event-label {
+  bottom: 23.4%;
+  font: 600 1.28em Cinzel;
+  color: #ffdd91;
+  letter-spacing: 0.038em;
+}
+#realm .learn {
+  bottom: var(--bottom);
+  white-space: pre-wrap;
+  color: #fdf1d9;
+  font-size: 0.924em;
+  padding: 0.43em 1.55em;
+  background: linear-gradient(90deg, transparent, #0a0e14a0, transparent);
+}
+#realm .enemy-hp,
+#realm .target-lock,
+#realm .arrow-aim {
+  left: 0;
+  top: 0;
+  position: absolute;
+  filter: drop-shadow(0 1px 3px #0008);
+}
+#realm .target-lock {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #fff9d6;
+  outline: 1px solid #fbe9b488;
+  outline-offset: 3px;
+  border-radius: 50%;
+  background: #fff4cd99;
+}
+#realm .arrow-aim {
+  width: calc(44px - 25px * var(--ready));
+  height: calc(44px - 25px * var(--ready));
+  border-radius: 50%;
+  border: 1px solid #fff4c58c;
+  box-shadow: 0 0 3px #1a0a0055;
+}
+#realm .arrow-aim:after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 2px);
+  background: #ffe991;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #dc951c;
+}
+#realm .enemy-hp {
+  width: min(126px, 25vw);
+  text-align: center;
+}
+#realm .enemy-hp label {
+  font: 600 0.841em Cinzel;
+  display: block;
+  margin-bottom: 5px;
+}
+#realm .enemy-hp .rpg-bar {
+  height: 6px;
+}
+#realm .rpg-boss {
+  bottom: 7%;
+  left: 50%;
+  width: min(49vw, 810px);
+  transform: translateX(-50%);
+}
+#realm .rpg-boss label {
+  display: block;
+  margin-bottom: 0.33em;
+  font: 600 1.173em Cinzel;
+  letter-spacing: 0.032em;
+}
+#realm .attack label {
+  color: #ffe994;
+  text-shadow:
+    0 0 18px #ffb111,
+    0 1px 4px #1f0f00;
+}
+#realm .rpg-boss .rpg-bar {
+  height: 12px;
+}
+#realm .mobile-input {
+  display: none;
+  inset: 0;
+  pointer-events: none;
+}
+#realm.portable .mobile-input {
+  display: block;
+}
+#realm.portable kbd {
+  display: none;
+}
+#realm.portable .action-near {
+  pointer-events: auto;
+}
+#realm [data-stick],
+#realm .mobile-input button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  background: #0b162248;
+  box-shadow:
+    inset 0 0 18px #0d111680,
+    0 2px 10px #0003;
+  border: 1px solid #ffedc182;
+  border-radius: 50%;
+  color: #fff0bf;
+  backdrop-filter: blur(3px);
+  --u: clamp(43px, min(8.69vw, 9.33dvh), 73px);
+  width: var(--u);
+  height: var(--u);
+}
+#realm [data-stick] {
+  width: calc(var(--u) * 2.494);
+  height: calc(var(--u) * 2.494);
+  bottom: calc(var(--bottom) + var(--u) * 0.467);
+  left: calc(var(--ofs) + var(--u) * 0.247);
+}
+#realm [data-stick] i {
+  width: 39%;
+  height: 39%;
+  background: #fff1c241;
+  border: 1px solid #fff0b593;
+  border-radius: 50%;
+}
+#realm .mobile-input button svg {
+  width: 55%;
+  height: 55%;
+}
+#realm .mobile-input button.held {
+  background-color: #b1691ec9;
+}
+#realm [data-button='cut'] {
+  bottom: calc(var(--bottom) + var(--u) * 0.84);
+  right: calc(var(--ofs) + var(--u) * 0.57);
+  width: calc(1.28 * var(--u));
+  height: calc(1.28 * var(--u));
+}
+#realm [data-button='heavy'] {
+  bottom: calc(var(--bottom) + var(--u) * 2.337);
+  right: calc(var(--ofs) + var(--u) * 0.934);
+}
+#realm [data-button='roll'] {
+  bottom: var(--bottom);
+  right: calc(var(--ofs) + var(--u) * 1.82);
+}
+#realm [data-button='bow'] {
+  bottom: calc(var(--bottom) + var(--u) * 1.468);
+  right: calc(var(--ofs) + var(--u) * 2.166);
+}
+#realm [data-button='guard'] {
+  bottom: calc(var(--bottom) + var(--u) * 2.714);
+  right: calc(var(--ofs) + var(--u) * 2.326);
+}
+#realm [data-button='jump'] {
+  bottom: calc(var(--bottom) + var(--u) * 2.476);
+  right: calc(var(--ofs) - var(--u) * 0.196);
+}
+#realm [data-button='lock'] {
+  bottom: calc(var(--bottom) + var(--u) * 0.196);
+  right: calc(var(--ofs) + var(--u) * 3.017);
+}
+#realm [data-button='heal'] {
+  bottom: calc(var(--bottom) + var(--u) * 3.13);
+  left: calc(var(--ofs) + var(--u) * 0.296);
+}
+#realm.portable .bottom-belt {
+  bottom: calc(var(--bottom) - 15px);
+  font-size: 12px;
+}
+#realm.portable .rpg-boss {
+  top: calc(var(--top) + 78px);
+  bottom: auto;
+}
+#realm.portable .action-near {
+  bottom: max(30%, 210px);
+  background: #0c110fd7;
+  padding: 0.62em 1.72em;
+}
+#realm.portable .event-label {
+  bottom: max(38%, 286px);
+}
+#realm .film-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: box-shadow 1s;
+}
+#realm[data-view='title'] .film-shade {
+  box-shadow:
+    inset 0 3.6dvh #010308,
+    inset 0 -3.6dvh #010308;
+}
+#realm[data-view='guide'] .film-shade {
+  box-shadow:
+    inset 0 6dvh #010308,
+    inset 0 -6dvh #010308;
+}
+#realm[data-view='guide'] .realm-menu {
+  align-items: flex-end;
+}
+#realm[data-view='guide'] .menu-copy {
+  margin-bottom: 7dvh;
+}
+@media (max-width: 820px), (max-height: 520px) {
+  body[data-game='rpg'] {
+    --tools-top: max(12px, env(safe-area-inset-top) + 5px);
+    --tools-right: max(14px, env(safe-area-inset-right) + 5px);
+  }
+  #realm {
+    --ofs: max(16px, var(--side) + 10px);
+    --top: max(17px, env(safe-area-inset-top) + 9px);
+    --bottom: max(18px, env(safe-area-inset-bottom) + 15px);
+  }
+  #realm .condition {
+    gap: 6px;
+  }
+  #realm .vitals {
+    width: 143px;
+  }
+  #realm .numbers {
+    font-size: 10px;
+    top: -1.27em;
+  }
+  #realm .beacon {
+    font-size: 12px;
+  }
+  #realm .navigation {
+    right: calc(var(--tools-right) + 78px);
+    gap: 5px;
+  }
+  body[data-game='rpg'] #tools {
+    gap: 5px;
+  }
+  #realm .navigation button,
+  body[data-game='rpg'] .tool {
+    width: 34px;
+    height: 34px;
+  }
+  #realm .learn {
+    font-size: 12px;
+    max-width: 57vw;
+    padding: 0;
+  }
+  #realm .menu-copy {
+    margin-left: 3vw;
+    max-height: 95dvh;
+    padding: 9px 14px;
+  }
+  #realm .menu-copy h2 {
+    margin: 6px 0 9px;
+  }
+  #realm .choice {
+    min-height: 39px;
+    padding: 8px 13px 8px 19px;
+  }
+  #realm .event-label {
+    font-size: 14px;
+  }
+  #realm .rpg-place {
+    top: 24%;
+  }
+  #realm .rpg-place strong {
+    font-size: 26px;
+  }
+}
+@media (orientation: portrait) and (max-aspect-ratio: 5/6) {
+  #realm {
+    --ofs: max(14px, var(--side) + 10px);
+    --top: max(18px, env(safe-area-inset-top) + 9px);
+    --bottom: max(23px, env(safe-area-inset-bottom) + 15px);
+  }
+  #realm .beacon {
+    top: calc(var(--top) + 33px);
+    right: var(--ofs);
+    left: auto;
+    transform: none;
+    font-size: 12px;
+  }
+  #realm .azimuth {
+    width: 24vw;
+  }
+  #realm .vitals {
+    width: min(30vw, 201px);
+  }
+  #realm .sigil {
+    width: 32px;
+  }
+  #realm .bottom-belt {
+    bottom: max(15px, env(safe-area-inset-bottom));
+    font-size: 12px;
+    gap: 10px;
+  }
+  #realm .objective {
+    top: calc(var(--top) + 43px);
+    font-size: 12.5px;
+    max-width: 60vw;
+  }
+  #realm .rpg-place {
+    top: 23%;
+    font-size: 13px;
+  }
+  #realm .action-near {
+    font-size: 14px;
+  }
+  #realm .learn {
+    max-width: 86vw;
+    bottom: 55px;
+    line-height: 1.64;
+  }
+  #realm .rpg-boss {
+    width: 80vw;
+  }
+  #realm .title-crest svg {
+    width: 12vw;
+  }
+  #realm[data-view='title'] .realm-menu {
+    justify-content: center;
+    align-items: flex-end;
+    background: linear-gradient(#0708098c 0%, transparent 20%, transparent 40%, #05090dcc 67%, #040811fa 100%);
+  }
+  #realm[data-view='title'] .menu-copy {
+    width: 100%;
+    margin: 0 0 max(3.3dvh, calc(env(safe-area-inset-bottom) + 40px));
+  }
+  #realm .title-age {
+    bottom: max(4px, env(safe-area-inset-bottom));
+  }
+  #realm[data-view='title'] h1 {
+    font-size: min(13.6vw, 8.6dvh);
+    margin: 0 auto 2.95dvh;
+  }
+  #realm .title-script {
+    font-size: clamp(19px, 4.3vw, 30px);
+    margin: 0.1em auto;
+  }
+  #realm[data-view='title'] nav {
+    width: min(77vw, 388px);
+  }
+  #realm[data-view='title'] .choice {
+    font-size: clamp(14px, 2.1dvh, 22px);
+    min-height: clamp(38px, 5.65dvh, 60px);
+  }
+  #realm .realm-menu {
+    background: linear-gradient(90deg, #040a10ed, #050b10b5);
+  }
+  #realm .menu-copy {
+    width: 92vw;
+    margin: 0 auto;
+    max-height: calc(100dvh - 111px);
+  }
+  #realm .menu-copy p {
+    font-size: 15px;
+    line-height: 1.45;
+    margin-bottom: 1.05em;
+  }
+  #realm[data-view='guide'] .realm-menu {
+    background: linear-gradient(transparent 47%, #070b1129 55%, #050910e8 69%, #04070a);
+  }
+  #realm[data-view='guide'] .menu-copy {
+    margin-bottom: 7dvh;
+  }
+  #realm .choice {
+    min-height: 48px;
+  }
+  #realm:is([data-view='fallen'], [data-view='pass'], [data-view='ending']) .menu-copy {
+    margin-bottom: 3.21dvh;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #realm .menu-copy {
+    max-width: 51vw;
+  }
+  #realm .menu-copy h2 {
+    font-size: 23px;
+  }
+  #realm .menu-copy p {
+    line-height: 1.25;
+    font-size: 13px;
+    margin-bottom: 7px;
+  }
+  #realm .title-crest svg {
+    width: 8.7dvh;
+  }
+  #realm[data-view='title'] h1 {
+    font-size: min(7.1vw, 13dvh);
+    margin-bottom: 3.39dvh;
+  }
+  #realm[data-view='title'] .choice,
+  #realm .choice {
+    font-size: 14px;
+    min-height: 36px;
+    padding: 6px 11px 6px 19px;
+  }
+  #realm[data-view='title'] nav {
+    width: 100%;
+    max-width: 289px;
+  }
+  #realm .title-script {
+    margin: 0.7dvh 0;
+    font-size: 16px;
+  }
+  #realm .sigil {
+    width: 35px;
+  }
+  #realm .objective {
+    font-size: 12px;
+    top: calc(var(--top) + 43px);
+  }
+  #realm .rpg-place strong {
+    font-size: 22px;
+  }
+  #realm .rpg-boss {
+    font-size: 12px;
+    width: min(50vw, 376px);
+  }
+  #realm.portable .rpg-boss {
+    top: calc(var(--top) + 36px);
+  }
+  #realm.portable .action-near {
+    bottom: 9%;
+    max-width: min(35vw, calc(100vw - 327px));
+    left: 46%;
+    font-size: 12px;
+    line-height: 1.14;
+    padding: 5px 12px;
+  }
+  #realm .bottom-belt {
+    font-size: 12px;
+  }
+  #realm.portable .event-label {
+    bottom: 25%;
+  }
+  #realm:is([data-view='fallen'], [data-view='pass'], [data-view='ending']) .menu-copy {
+    max-width: 95vw;
+  }
+  #realm .howto > div {
+    font-size: 12px;
+    min-height: 23px;
+  }
+}
+@media (max-width: 560px) {
+  #realm .navigation,
+  body[data-game='rpg'] #tools {
+    gap: 3px;
+  }
+  body[data-game='rpg'] {
+    --tools-right: max(10px, env(safe-area-inset-right) + 5px);
+  }
+  #realm .navigation {
+    right: calc(var(--tools-right) + 70px);
+  }
+  #realm .navigation button,
+  body[data-game='rpg'] .tool {
+    width: 32px;
+    height: 32px;
+  }
+  #realm .beacon {
+    top: calc(var(--top) + 37px);
+    right: max(13px, env(safe-area-inset-right));
+    left: auto;
+    transform: none;
+  }
+  #realm .azimuth {
+    width: 90px;
+  }
+  #realm .vitals {
+    width: 29vw;
+  }
+  #realm .condition {
+    gap: 3px;
+  }
+  #realm .rpg-place strong {
+    font-size: min(6vw, 25px);
+  }
+  #realm .rpg-boss {
+    width: 68vw;
+    font-size: 12px;
+  }
+  #realm.portable .rpg-boss {
+    top: calc(var(--top) + 43px);
+    width: 71vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #realm * {
+    transition: none !important;
+  }
+}
+#open-world {
+  position: absolute;
+  z-index: 2;
+  top: max(18px, env(safe-area-inset-top));
+  left: 22px;
+  padding: 7px;
+  font: 600 clamp(13px, 1.24vw, 20px) Cinzel;
+  letter-spacing: 0.055em;
+  color: #ffdb95;
+}
+body[data-game='rpg'] #loading {
+  background: radial-gradient(ellipse at 55% 20%, #26353c, #0d151f 53%, #040609);
+  padding: 20px;
+}
+body[data-game='rpg'] #loading span {
+  font:
+    700 clamp(15px, 1.8vw, 25px) 'Noto Serif Devanagari',
+    Lato;
+  color: var(--gold);
+  letter-spacing: 0.07em;
+}
+body[data-game='rpg'] #loading strong {
+  font: 700 clamp(32px, 6.2vw, 90px) Royal;
+  color: #ffdea4;
+  letter-spacing: 0.064em;
+}
+@media (max-width: 810px), (max-height: 520px) {
+  #open-world {
+    top: max(7px, env(safe-area-inset-top));
+    left: 8px;
+    font-size: 12px;
+  }
+}
+
+#realm .realm-menu,
+#realm .menu-copy,
+#realm .menu-copy .choice,
+#realm .story-scroll {
+  touch-action: pan-y;
+}
+#realm .session-note {
+  text-align: center;
+  color: #f3c879;
+  font-size: 0.88em;
+  margin: 14px auto;
+}
+#realm .quest-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 5px #211306);
+}
+#realm .quest-mark i {
+  height: 10px;
+  width: 10px;
+  border: 1px solid #ffedb4;
+  background: #ffcc5c9e;
+  box-shadow: 0 0 9px #efa443;
+  transform: scaleY(1.61) rotate(45deg);
+}
+#realm .quest-mark:after {
+  content: '';
+  width: 1px;
+  height: 27px;
+  background: linear-gradient(#f9e4ab, transparent);
+  margin-top: 7px;
+}
+#realm .azimuth b:is(.left, .right) {
+  outline: none;
+  transform: none;
+  clip-path: polygon(0% 50%, 100% 0%, 100% 100%);
+}
+#realm .azimuth b.right {
+  transform: rotate(180deg);
+}
+#realm .rpg-photo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#realm .rpg-photo button,
+#realm .photo-strip {
+  pointer-events: auto;
+  color: #f6e7ca;
+  border: 1px solid #d6ba7a82;
+  background: #0e1013d6;
+  padding: 12px 17px;
+  border-radius: 3px;
+  font: 600 clamp(12px, 1.12vw, 19px) Cinzel;
+}
+#realm [data-photo='exit'] {
+  position: absolute;
+  top: var(--top);
+  left: var(--ofs);
+}
+#realm [data-photo='hide'] {
+  position: absolute;
+  right: var(--ofs);
+  bottom: var(--bottom);
+}
+#realm .photo-strip {
+  position: absolute;
+  bottom: var(--bottom);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  width: max-content;
+  max-width: 74vw;
+  align-items: center;
+  gap: 1.5em;
+  padding: 13px 15px;
+}
+#realm .photo-strip label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+  color: var(--shine);
+}
+#realm .photo-strip input {
+  grid-column: 1/-1;
+  grid-row: 2;
+  width: clamp(79px, 10vw, 178px);
+  height: 19px;
+  accent-color: #ffcc7e;
+}
+#realm .photo-strip output {
+  font: 400 0.96em Lato;
+}
+#realm .photo-strip button {
+  padding: 9px 13px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#realm [data-photo='save'] {
+  color: #28160b;
+  background: #f8d388;
+  text-shadow: none;
+}
+#realm [data-photo='save'] svg {
+  width: 19px;
+  height: 19px;
+}
+#realm .clean .photo-strip,
+#realm .clean [data-photo='exit'],
+body:has(#realm .clean) #tools {
+  display: none;
+}
+#realm .clean [data-photo='hide'] {
+  opacity: 0.25;
+}
+@media (max-width: 920px) {
+  #realm .photo-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    width: min(90vw, 450px);
+    max-width: none;
+  }
+  #realm .photo-strip label:first-child {
+    grid-column: span 2;
+  }
+  #realm .photo-strip input {
+    width: 100%;
+  }
+  #realm .photo-strip button {
+    justify-content: center;
+    padding: 7px;
+  }
+  #realm [data-photo='hide'] {
+    right: max(112px, var(--tools-right) + 86px);
+    top: var(--top);
+    bottom: auto;
+  }
+  #realm [data-photo] {
+    padding: 8px;
+  }
+}
+@media (orientation: landscape) and (max-height: 525px) {
+  #realm .photo-strip {
+    display: flex;
+    gap: 11px;
+    max-width: 96vw;
+    width: max-content;
+    padding: 6px;
+  }
+  #realm .photo-strip input {
+    max-width: 15vw;
+  }
+  #realm .photo-strip output {
+    display: none;
+  }
+}
+body[data-game='rpg'] #loading::after {
+  display: none;
+}
+#loaded {
+  width: min(68vw, 360px);
+  height: 3px;
+  appearance: none;
+  border: 0;
+  box-shadow: 0 0 8px #ecac561c;
+}
+#loaded::-webkit-progress-bar {
+  background: #b18f5a42;
+}
+#loaded::-webkit-progress-value {
+  background: linear-gradient(90deg, #c8974a, #ffecb4);
+  transition: width 0.131s;
+}

@@ -1,0 +1,801 @@
+/* The campaign and the three quick games share a cover. */
+#choose-route {
+  margin-top: min(5.8dvh, 4.1vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 2.6vw, 44px);
+  position: relative;
+  z-index: 1;
+}
+#open-epic,
+#choose-route #journey {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: clamp(14px, min(2dvh, 1.85vw), 21px);
+  min-height: 44px;
+}
+#open-epic {
+  gap: 0.7em;
+  padding: 10px 25px;
+}
+#open-epic svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+#open-epic small {
+  font-size: 0.78em;
+  border-left: 1px solid #71441c88;
+  padding-left: 0.92em;
+}
+#choose-route #journey {
+  min-width: 0;
+  padding: 0 2px;
+  font-family: var(--serif);
+  color: #ffe6ad;
+  gap: 10px;
+  text-shadow: 0 1px 3px #000;
+}
+#choose-route #journey:hover {
+  color: white;
+}
+#choose-route #journey svg {
+  width: 1.8em;
+}
+@media (max-width: 640px), (max-aspect-ratio: 4/5) {
+  #choose-route {
+    margin-top: 2.5dvh;
+    gap: 3.5vw;
+  }
+  #open-epic,
+  #choose-route #journey {
+    font-size: clamp(11px, 3.4vw, 18px);
+    min-height: 39px;
+  }
+  #open-epic {
+    min-width: 0;
+    padding: 9px 14px;
+    gap: 6px;
+  }
+  #open-epic small {
+    font-size: 0.79em;
+    padding-left: 7px;
+  }
+  #choose-route #journey {
+    gap: 3px;
+  }
+  #choose-route #journey svg {
+    display: none;
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  #choose-route {
+    margin-top: 3.8dvh;
+  }
+  #open-epic,
+  #choose-route #journey {
+    font-size: clamp(11px, 2.6dvh, 15px);
+    min-height: 31px;
+  }
+  #open-epic {
+    padding: 6px 15px;
+  }
+}
+#epic {
+  --pad: clamp(34px, 5.6vw, 140px);
+  --rail: clamp(290px, 27vw, 430px);
+  --bar: clamp(72px, 10dvh, 106px);
+  --ink: #fff1cd;
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  background: #060c18;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: var(--rail) 1fr;
+  grid-template-rows: var(--bar) 1fr;
+  padding: 0 var(--pad);
+  gap: 0 clamp(45px, 8vw, 240px);
+}
+#backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+#picture-book {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 81%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+}
+#backdrop:after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background:
+    linear-gradient(90deg, #030914 1%, #030916 19%, #040b16ec 27%, #040b16a6 37%, transparent 62%),
+    linear-gradient(0deg, #030812 0%, #030812c7 14%, transparent 56%, #03081516 76%, #030812f5);
+}
+.chronicle {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  grid-column: 1/-1;
+  min-width: 0;
+  padding-right: 78px;
+}
+#back-quick {
+  color: #f6cd82;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.025em;
+  font:
+    700 clamp(18px, 2vw, 31px) Royal,
+    serif;
+  min-height: 42px;
+}
+#back-quick svg,
+#older svg {
+  transform: rotate(180deg);
+}
+#back-quick svg,
+#volume button svg,
+.volume-name svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+}
+#volumes {
+  display: flex;
+  align-self: stretch;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+#volumes button {
+  border-bottom: 1px solid transparent;
+  padding: 12px 3px;
+  color: #fff5dcaf;
+  font-size: clamp(13px, 1.11vw, 19px);
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 10px #000;
+}
+#volumes button b {
+  color: #ffd8969e;
+  margin-right: 0.4em;
+  font: 600 0.84em var(--serif);
+}
+#volumes button[aria-pressed='true'],
+#volumes button:hover,
+#back-quick:hover {
+  color: var(--ink);
+}
+#volumes button[aria-pressed='true'] {
+  border-color: #e5b159;
+}
+#volumes button[aria-pressed='true'] b,
+#volumes button.passed b {
+  color: var(--gold);
+}
+#tally {
+  order: 3;
+  color: #ffefcd;
+  white-space: nowrap;
+  font-size: clamp(13px, 1.08vw, 18px);
+  text-shadow: 0 2px 6px #000;
+}
+.index-panel {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  align-self: stretch;
+  padding: clamp(24px, 5.9dvh, 85px) 0 clamp(20px, 3.5dvh, 60px);
+}
+#volume {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+#volume > button,
+.volume-name svg,
+#all-books {
+  display: none;
+}
+#script {
+  font: 700 clamp(15px, 1.6vw, 25px) 'Noto Serif Devanagari';
+  color: var(--gold);
+}
+.volume-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  position: relative;
+}
+#book-title {
+  font: 600 min(4.5dvh, calc(var(--rail) * 0.09)) / 1.1 var(--serif);
+  color: var(--ink);
+  margin-top: 6px;
+}
+#book-progress {
+  margin: 10px 0 20px;
+  color: #eadfcfbd;
+  font-size: clamp(14px, 1.1vw, 19px);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+#levels {
+  display: block;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c39c5b8c transparent;
+  border-block: 1px solid #dab77b3e;
+}
+.level {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 21px);
+  padding: 0 13px 0 14px;
+  min-height: clamp(43px, 6.4dvh, 67px);
+  color: #e4e4e1;
+  border-left: 2px solid transparent;
+  text-align: left;
+  font-size: clamp(15px, 1.15vw, 20px);
+}
+.level + .level {
+  border-top: 1px solid #d4bc890e;
+}
+.level strong {
+  font-weight: 400;
+  line-height: 1.22;
+  text-shadow: 0 1px 4px #000;
+  flex: 1;
+}
+.level span {
+  font: 600 0.86em var(--serif);
+  color: #e7cfab89;
+}
+.level i {
+  display: block;
+  width: 17px;
+  color: var(--gold);
+}
+.level svg {
+  width: 17px;
+  height: 17px;
+}
+.level[aria-current='true'] {
+  background: linear-gradient(90deg, #eaac483d, #da93300d);
+  border-left-color: var(--gold);
+}
+.level[aria-current='true'] strong,
+.level[aria-current='true'] span {
+  color: #ffdf9b;
+}
+.level[aria-current='true'] strong {
+  font-weight: 700;
+}
+.level:hover,
+.level:focus-visible {
+  background-color: #fff0b912;
+  outline-offset: -2px;
+}
+.selected-level {
+  min-width: 0;
+  grid-column: 2;
+  align-self: end;
+  max-width: 690px;
+  padding-bottom: clamp(31px, 7dvh, 100px);
+  text-shadow: 0 2px 14px #000;
+}
+#selected-type {
+  font: 600 clamp(13px, 1.07vw, 19px) var(--serif);
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 0.7em;
+}
+#selected-type:after {
+  content: '';
+  height: 1px;
+  width: 86px;
+  background: linear-gradient(90deg, #eebf73, transparent);
+}
+#selected-title {
+  color: var(--ink);
+  font-size: clamp(35px, min(4.14vw, 6.4dvh), 73px);
+  line-height: 1.13;
+  text-wrap: balance;
+  min-height: 2lh;
+  align-content: center;
+}
+#premise {
+  font:
+    400 clamp(16px, 1.32vw, 22px) / 1.45 Lato,
+    sans-serif;
+  color: #faf1df;
+  max-width: 31em;
+  margin: 12px 0 26px;
+  text-wrap: pretty;
+  min-height: 2lh;
+}
+#read {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: center;
+  margin: 0;
+  text-shadow: none;
+  min-width: max(200px, 11.25em);
+}
+#read svg {
+  width: 21px;
+  height: 21px;
+}
+#book-footer {
+  position: absolute;
+  bottom: 9px;
+  left: var(--pad);
+  color: #d2c6a7;
+  font-size: 12px;
+}
+@media (max-width: 1240px) {
+  #volumes button b {
+    display: none;
+  }
+  .chronicle {
+    gap: 2vw;
+  }
+}
+@media (max-width: 1010px), (max-height: 590px) {
+  .chronicle {
+    justify-content: space-between;
+  }
+  #epic {
+    --pad: 4vw;
+    --rail: 31vw;
+    --bar: 72px;
+    gap: 0 6vw;
+  }
+  #volumes {
+    display: none;
+  }
+  #volume > button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    min-height: 38px;
+    color: var(--gold);
+  }
+  #volume {
+    justify-content: space-between;
+    gap: 3px;
+  }
+  .volume-heading {
+    text-align: center;
+  }
+  #all-books {
+    display: block;
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .volume-name {
+    justify-content: center;
+    gap: 3px;
+  }
+  .volume-name svg {
+    display: block;
+    transform: rotate(90deg);
+    width: 12px;
+    height: 12px;
+    color: var(--gold);
+  }
+  .volume-name:focus-within {
+    outline: 1px solid var(--gold);
+  }
+  #book-title {
+    font-size: clamp(14px, calc((var(--rail) - 75px) / 10.6), 23px);
+    margin: 0;
+  }
+  #book-progress {
+    font-size: 13px;
+    text-align: center;
+  }
+  #script {
+    font-size: 16px;
+  }
+  #tally {
+    margin-right: 12px;
+  }
+  .level {
+    padding-inline: 7px;
+    min-height: 46px;
+    font-size: 15px;
+  }
+  #backdrop:after {
+    background:
+      linear-gradient(90deg, #040a16 17%, #040a16f5 28%, #040a16b8 39%, #040a1600 63%),
+      linear-gradient(0deg, #040a16 1%, #040a16d4 26%, transparent 58%, #020919c7);
+  }
+}
+@media (min-width: 1011px) and (max-width: 1149px) {
+  #epic {
+    --pad: 3.4vw;
+  }
+  .chronicle {
+    padding-right: 108px;
+  }
+}
+@media (max-width: 1010px) and (min-width: 641px) {
+  .chronicle {
+    padding-right: 91px;
+  }
+}
+@media (orientation: portrait) {
+  #epic {
+    display: flex;
+    flex-direction: column;
+    --pad: clamp(14px, 5vw, 40px);
+    --bar: 60px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .chronicle {
+    height: var(--bar);
+    flex-shrink: 0;
+    gap: 10px;
+    padding-right: calc(88px + max(0px, 10px - var(--pad)));
+  }
+  #back-quick {
+    font-size: clamp(15px, 4.8vw, 28px);
+    gap: 6px;
+  }
+  #tally {
+    font-size: clamp(12px, 3.3vw, 17px);
+    margin-right: 0;
+  }
+  #picture-book {
+    width: 100%;
+    height: 51%;
+    top: 0;
+    object-position: 50% 40%;
+  }
+  #backdrop:after {
+    background: linear-gradient(#040a16ef, transparent 15%, #040a1600 22%, #040a16cf 37%, #040a16 50%);
+  }
+  .selected-level {
+    max-width: none;
+    order: 2;
+    align-self: stretch;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+    align-items: center;
+    margin-top: clamp(37px, 22dvh, 310px);
+    padding: 0;
+  }
+  #selected-type {
+    grid-column: 1;
+    margin: 0;
+    font-size: 12px;
+  }
+  #selected-type:after {
+    width: 36px;
+  }
+  #selected-title {
+    font-size: clamp(18px, min(5.8vw, 3.9dvh), 42px);
+    grid-column: 1;
+  }
+  #premise {
+    font-size: clamp(14px, min(3.85vw, 1.94dvh), 20px);
+    margin: 5px 0 0;
+    line-height: 1.33;
+    grid-column: 1/-1;
+    max-width: 100%;
+    min-height: 3lh;
+  }
+  #read {
+    grid-column: 2;
+    grid-row: 1/3;
+    gap: 5px;
+    font-size: clamp(12px, 3.35vw, 18px);
+    padding: 10px 8px;
+    width: 9.85em;
+    min-width: 0;
+    min-height: 42px;
+    white-space: nowrap;
+  }
+  #read svg {
+    width: 15px;
+    height: 15px;
+  }
+  .index-panel {
+    order: 3;
+    padding: max(12px, 2.45dvh) 0 0;
+    flex: 1;
+  }
+  #volume {
+    padding-bottom: 8px;
+    border-top: 1px solid #f9cc792e;
+    padding-top: 8px;
+  }
+  #volume > button {
+    width: 36px;
+    flex-shrink: 0;
+  }
+  #book-title {
+    font-size: clamp(17px, 4.45vw, 28px);
+  }
+  .volume-heading {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  #script {
+    font-size: clamp(12px, 3.32vw, 20px);
+  }
+  #book-progress {
+    display: none;
+  }
+  .level {
+    min-height: clamp(43px, 5.8dvh, 58px);
+    font-size: clamp(15px, 4vw, 19px);
+    gap: 16px;
+    padding: 0 12px;
+  }
+  #book-footer {
+    display: none;
+  }
+}
+@media (min-width: 641px) and (orientation: portrait) {
+  .chronicle {
+    padding-right: calc(134px - var(--pad));
+  }
+}
+@media (max-width: 384px) and (orientation: portrait) {
+  #script,
+  #read svg {
+    display: none;
+  }
+  #read {
+    width: 8.7em;
+  }
+}
+@media (max-height: 575px) and (orientation: portrait) {
+  .selected-level {
+    margin-top: 14dvh;
+  }
+  #tally {
+    font-size: 11px;
+  }
+  #script {
+    display: none;
+  }
+}
+@media (max-height: 590px) and (orientation: landscape), (max-width: 710px) and (orientation: landscape) {
+  #epic {
+    --bar: 52px;
+    --rail: 36vw;
+    gap: 0 4vw;
+  }
+  #back-quick {
+    font-size: 17px;
+  }
+  #tally {
+    font-size: 12px;
+  }
+  #volumes {
+    display: none;
+  }
+  .index-panel {
+    padding: 2dvh 0 4dvh;
+  }
+  #book-title {
+    font-size: clamp(14px, 2.3vw, 20px);
+  }
+  #script,
+  #book-progress,
+  #book-footer {
+    display: none;
+  }
+  #volume {
+    margin-bottom: 4px;
+  }
+  #volume button {
+    display: grid;
+    place-items: center;
+    width: 21px;
+    height: 32px;
+  }
+  #all-books {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+  .level {
+    font-size: clamp(12px, 2vw, 15px);
+    min-height: 37px;
+  }
+  .level i {
+    width: 12px;
+  }
+  .level svg {
+    width: 12px;
+  }
+  #selected-type {
+    font-size: 11px;
+  }
+  .selected-level {
+    padding-bottom: 5dvh;
+  }
+  #selected-title {
+    font-size: clamp(21px, min(4.6vw, 7.7dvh), 40px);
+  }
+  #premise {
+    font-size: clamp(13px, 2.05vw, 17px);
+    line-height: 1.25;
+    margin: 7px 0 11px;
+  }
+  #read {
+    min-height: 34px;
+    font-size: 14px;
+    padding: 5px 20px;
+    min-width: 12em;
+  }
+  #picture-book {
+    width: 72%;
+    object-position: 50% 34%;
+  }
+}
+@media (max-width: 632px) and (orientation: landscape) {
+  #premise {
+    min-height: 3lh;
+  }
+}
+body[data-epic] .goal {
+  max-width: calc(100% - 212px);
+  padding-inline: 20px;
+}
+body[data-epic] #goal {
+  font-size: clamp(15px, 2.28dvh, 24px);
+}
+body[data-epic] #description {
+  max-width: 34em;
+}
+body[data-epic] #primary {
+  font-size: clamp(14px, 1.9dvh, 18px);
+}
+@media (max-width: 660px) {
+  body[data-epic] .goal {
+    max-width: calc(100% - 180px);
+    padding-inline: 3px;
+  }
+  body[data-epic] #goal {
+    font-size: clamp(12px, 3.45vw, 17px);
+    letter-spacing: 0;
+  }
+  body[data-epic] #detail {
+    font-size: clamp(11px, 3.1vw, 15px);
+  }
+  body[data-epic] #hint {
+    font-size: clamp(13px, 3.35vw, 16px);
+    line-height: 1.32;
+    padding: 8px 15px;
+  }
+}
+#meter.timing {
+  height: 11px;
+  overflow: visible;
+  width: min(275px, 38vw);
+  max-width: 100%;
+  margin: 10px auto 3px;
+  box-shadow: 0 1px 6px #0008;
+  background: linear-gradient(
+    90deg,
+    #8195a5a6 var(--from),
+    #ffd052 var(--from),
+    #ffbb35 var(--to),
+    #8195a5a6 var(--to)
+  );
+}
+#meter.timing div {
+  background: #dff7ff59;
+  position: relative;
+}
+#meter.timing div::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -3px;
+  bottom: -3px;
+  width: 4px;
+  background: white;
+  box-shadow: 0 0 3px #291b08;
+}
+body[data-epic] .victory #description {
+  margin-inline: auto;
+  text-wrap: balance;
+}
+body[data-epic] .victory #primary {
+  min-width: 214px;
+}
+body[data-epic] #result {
+  text-wrap: balance;
+}
+body[data-epic] #loading p {
+  line-height: 1.55;
+}
+@media (max-width: 545px) {
+  body[data-epic] .victory #primary {
+    display: block;
+    margin: 0 auto 9px;
+    max-width: 95%;
+    font-size: 15px;
+  }
+  body[data-epic] .victory .secondary {
+    min-width: min(141px, 41vw);
+    font-size: 14px;
+  }
+  body[data-epic] .victory #panel {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  body[data-epic] .victory #description {
+    font-size: 14px;
+  }
+}
+
+/* Keep the actors visible when a phone turns on its side. */
+@media (orientation: landscape) and (max-height: 510px), (min-width: 546px) and (max-width: 725px) {
+  body[data-epic] .victory #panel {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) 1fr 1fr;
+    gap: 0 6px;
+    width: min(100%, 730px);
+    padding: 0 max(9px, env(safe-area-inset-right)) max(9px, env(safe-area-inset-bottom))
+      max(9px, env(safe-area-inset-left));
+  }
+  body[data-epic] .victory #result,
+  body[data-epic] .victory #description {
+    grid-column: 1 / -1;
+  }
+  body[data-epic] .victory #result {
+    font-size: clamp(19px, 6.4dvh, 27px);
+  }
+  body[data-epic] .victory #description {
+    margin: 5px auto 9px;
+    font-size: 14px;
+    line-height: 1.25;
+    max-width: 43em;
+  }
+  body[data-epic] .victory #panel #primary,
+  body[data-epic] .victory #panel .secondary {
+    min-width: 0;
+    min-height: 40px;
+    max-width: none;
+    margin: 0;
+    padding: 5px 7px;
+    font-size: clamp(13px, 2.6vw, 15px);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+}

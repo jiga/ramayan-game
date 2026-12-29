@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramayan · 3D game development guide</title>
+<style>
+:root{--night:#091825;--sand:#ecc482;--paper:#f8f5ed;--ink:#1e2b31;--muted:#596565;--edge:#d9d4c8;--teal:#006854;color:var(--ink);font:16px/1.5 "Avenir Next", "Segoe UI",sans-serif;background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:currentColor}
+button,select,input{font:inherit;color:inherit}
+button,a,select,input[type=range]{touch-action:manipulation;cursor:pointer}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #d49424;outline-offset:3px}
+[hidden]{display:none!important}
+header{color:#fff1d0;background:var(--night);border-bottom:3px solid #bb8946}
+.inner{max-width:1360px;padding:0 clamp(20px,5vw,80px);margin:auto}
+nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff29;padding:20px 0;gap:14px}
+.brand,.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sand)}
+.brand{display:flex;gap:10px;align-items:center;font:600 20px Georgia,serif}
+.brand svg{width:31px;height:31px}
+nav a{font-size:15px;text-decoration:none;color:var(--sand);font-weight:600;letter-spacing:.02em}
+h1,h2,h3,p,figure{margin:0}
+h1{font:400 clamp(43px,5.1vw,77px)/.99 Georgia,serif;letter-spacing:-.04em;margin:12px 0 22px;text-wrap:balance}
+.hero{display:grid;grid-template-columns:.9fr 1.15fr;gap:clamp(24px,5vw,70px);align-items:center;padding:34px 0 40px}
+.intro{font-size:clamp(15px,1.27vw,19px);max-width:44ch;color:#cdd8da;line-height:1.58}
+.intro a{color:var(--sand)}
+.viewer{position:relative;overflow:hidden;aspect-ratio:1024/610;border:1px solid #ad854f;background:#05101a;--cut:46%;isolation:isolate}
+.viewer img{width:100%;height:100%;display:block;object-fit:cover;position:absolute;inset:0}
+#pass{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#split{position:absolute;top:0;left:var(--cut);bottom:0;width:2px;background:#fff3d5;box-shadow:0 0 8px #0007}
+#split:after{content:'↔';display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff3d5;color:var(--night);position:absolute;top:50%;transform:translate(-47%,-50%);box-shadow:0 1px 6px #0006;font-size:20px;line-height:1}
+.viewer span{position:absolute;bottom:12px;padding:4px 9px;color:white;background:#05101bcc;letter-spacing:.05em;font-size:12px;pointer-events:none}
+#left{left:12px}
+#right{right:12px}
+#slider{width:100%;position:absolute;inset:0;margin:0;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.viewer:focus-within{outline:2px solid var(--sand);outline-offset:3px}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:13px;color:#d1dad9;font-size:14px;line-height:1.33}
+figcaption select{font-weight:600;background:#162939;border:1px solid #56646b;padding:7px 9px;color:#ffe1ae;min-width:148px;max-width:55%;border-radius:4px}
+.toolbar{position:sticky;top:0;z-index:4;background:var(--paper);padding:22px 0 13px;border-bottom:1px solid var(--edge)}
+.controls{display:flex;gap:10px}
+.search{flex:1;min-width:160px;position:relative}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:22px;color:var(--muted);pointer-events:none}
+.controls select,.search input{border:1px solid #afa996;background:#fffef9;padding:12px 14px;border-radius:5px;min-height:48px}
+.search input{width:100%;padding-left:48px}
+.controls select{min-width:140px;max-width:28%}
+.status{font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:12px}
+#reset{color:var(--teal);font-weight:600;padding:4px 1px}
+h2{font:400 27px/1.2 Georgia,serif;margin:32px 0 14px;letter-spacing:-.02em}
+h2 small{font:500 12px sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:12px;white-space:nowrap}
+article{display:grid;grid-template-columns:minmax(170px,23%) 1fr 1.15fr;gap:26px;align-items:baseline;border-top:1px solid var(--edge);padding:19px 0}
+h3{font-size:17px;font-weight:650;line-height:1.36;color:var(--night)}
+article p{font-size:15.5px;max-width:64ch;overflow-wrap:anywhere}
+article .example{color:#35454a}
+.actions{display:flex;align-items:baseline;gap:0 15px;flex-wrap:wrap;font-size:13px;margin-top:8px;color:var(--muted);line-height:1.8}
+.actions a{font-weight:600}
+.actions a.watch{color:var(--teal)}
+code{display:block;color:#677172;overflow-wrap:anywhere;font-size:12px;margin-top:7px}
+.group{border-bottom:1px solid var(--edge)}
+#noResults{padding:60px 0}
+#more{display:block;margin:24px auto;padding:12px 25px;border:1px solid var(--teal);color:var(--teal);border-radius:5px;font-weight:650}
+footer{padding:35px 0 45px;border-top:1px solid var(--edge);color:var(--muted);font-size:14px;line-height:1.75;margin-top:30px}
+footer a{color:var(--teal)}
+@media(max-width:950px){article{gap:16px;grid-template-columns:1fr 2.8fr}article .example{grid-column:2}.hero{grid-template-columns:1fr 1.24fr;gap:24px}}
+@media(max-width:750px){.hero{grid-template-columns:1fr;padding:25px 0}.intro{max-width:100%}h1{font-size:clamp(36px,9vw,53px);margin:10px 0 14px}h1 br{display:none}.controls{display:grid;grid-template-columns:1fr 1fr}.search{grid-column:span 2}.controls select{max-width:100%;min-width:0;width:100%;font-size:14px;padding:8px 6px;min-height:40px}.toolbar{padding:14px 0 9px}.status{margin-top:6px;font-size:13px}article{display:block}article p{font-size:15px}h3{font-size:18px;margin-bottom:6px}article .example{margin-top:6px}nav{padding:14px 0}.brand{font-size:17px}.brand svg{width:24px}nav a{font-size:14px}h2{font-size:24px}figcaption{font-size:13px}}
+@media(max-height:500px){.toolbar{position:static}}
+</style>
+</head>
+<body>
+<header>
+ <div class="inner">
+  <nav><div class="brand"><svg viewBox="-20 -20 40 40" fill="none" stroke="currentColor" aria-hidden="true"><circle r="6"/><circle r="10"/><path d="M0 -19 6 -6 19 0 6 6 0 19 -6 6 -19 0 -6 -6Z M-13 -13 0 -9 13 -13 9 0 13 13 0 9 -13 13 -9 0Z"/></svg>Ramayan</div><a href="./index.html#story">Play all three →</a></nav>
+  <div class="hero">
+   <div><div id="summary" class="eyebrow"></div><h1>3D game <br>development</h1>
+   <p class="intro">Explore how Rama’s arrow flies, how Hanuman banks and how a stone responds to a footstep. Open a live example to inspect it at quarter speed.</p></div>
+   <figure>
+    <div class="viewer"><img alt="Hanuman flying toward a sun gate" id="final"><img alt="" id="pass"><div id="split"></div><span id="left">Depth</span><span id="right">Final image</span><input aria-label="Compare the selected render pass with the final image" type="range" min="0" max="100" value="46" id="slider"></div>
+    <figcaption><select id="display" aria-label="Compare a render pass"><option value="depth">Depth</option><option value="normals">Surface normals</option><option value="light">Light shafts</option><option value="bloom">Bloom</option><option value="ao">Occlusion</option></select><span id="passHelp"></span></figcaption>
+   </figure>
+  </div>
+ </div>
+</header>
+<main class="inner">
+ <div class="toolbar">
+  <div class="controls">
+   <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search terms, examples or files" aria-label="Search terms, examples or files"></label>
+   <select id="topic" aria-label="Topic"><option value="">All topics</option></select>
+   <select id="scope" aria-label="Scope"><option value="">All terms</option><option value="applied">In this game</option><option value="leap">Hanuman’s Leap</option><option value="setu">Ram Setu</option><option value="bow">Rama’s Bow</option><option value="other">Further study</option></select>
+  </div>
+  <div class="status"><span id="count" role="status"></span><button id="reset">Clear filters</button></div>
+ </div>
+ <section id="list" aria-label="Terms"></section>
+ <div id="noResults" hidden>No match. Try a shorter term or clear the filters.</div>
+ <button type="button" id="more">Show more terms</button>
+ <footer>The examples describe this game. The links beside them give background on the topic. Further study covers techniques outside this build.<br>
+ More glossaries from <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/Glossary.html">Unity</a>, <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-terminology">Unreal Engine</a>, <a href="https://docs.blender.org/manual/en/5.4/glossary/index.html">Blender</a> and <a href="https://math.hws.edu/eck/cs424/graphicsbook-1.2/glossary.html">Hobart and William Smith Colleges</a>.</footer>
+</main>
+<script>
+const data=/* data */
+const by=id=>document.getElementById(id)
+const {entries,images}=data
+const chapters={bow:'Rama’s Bow',leap:'Hanuman’s Leap',setu:'Ram Setu'}
+const notes={depth:'Near objects appear brighter.',normals:'Color shows which way a surface faces.',ao:'Dark areas receive less ambient light.',bloom:'Bright points spread into nearby pixels.',light:'The coast interrupts the sun’s rays.'}
+const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9*]+/g,' ').trim()
+const topics=Array.from(new Set(entries.map(e=>e.topic)))
+for(const topic of topics)by('topic').add(new Option(topic,topic))
+by('summary').textContent=entries.length+' terms  ·  '+topics.length+' topics'
+by('final').src=images.scene
+function compare(){
+ const select=by('display')
+ by('pass').src=images[select.value]
+ by('left').textContent=select.selectedOptions[0].text
+ by('passHelp').textContent=notes[select.value]
+}
+by('display').onchange=compare
+by('slider').oninput=()=>by('slider').parentElement.style.setProperty('--cut',by('slider').value+'%')
+compare()
+const make=(tag,txt,cls)=>{
+ const element=document.createElement(tag)
+ if(txt)element.textContent=txt
+ if(cls)element.className=cls
+ return element
+}
+const search=by('search'),scope=by('scope'),topic=by('topic')
+const records=entries.map(e=>({...e,words:norm([e.term,e.definition,e.example,e.topic,e.file,chapters[e.scene]].join(' '))}))
+function record(e){
+ const article=make('article')
+ const h=make('h3',e.term)
+ const example=make('div',null,'example')
+ const actions=make('div',null,'actions')
+ example.append(make('p',e.example),actions)
+ if(e.scene){
+   const watch=make('a','Inspect '+chapters[e.scene]+' ↗','watch')
+   watch.href='./index.html?lab='+e.pass+'&slow=1#'+e.scene
+   actions.append(watch)
+   h.append(make('code',e.file))
+ }
+ const link=make('a',e.credit+' ↗')
+ link.href=e.source
+ link.target='_blank'
+ link.rel='noopener'
+ actions.append(link)
+ article.append(h,make('p',e.definition),example)
+ return article
+}
+let limit=35
+function update(reset=true){
+ if(reset)limit=35
+ const q=norm(search.value),words=q.split(' ')
+ const found=records.filter(e=>
+  (!topic.value||e.topic===topic.value)&&(!scope.value||(scope.value==='applied'?!!e.scene:scope.value==='other'?!e.scene:e.scene===scope.value))&&
+  words.every(w=>e.words.includes(w)))
+ if(q)found.sort((a,b)=>Number(norm(b.term).includes(q))-Number(norm(a.term).includes(q)))
+ const groups=new Map()
+ for(const row of found.slice(0,limit)){
+  if(!groups.has(row.topic))groups.set(row.topic,[])
+  groups.get(row.topic).push(row)
+ }
+ const list=by('list')
+ list.replaceChildren()
+ for(const [category,rows] of groups){
+   const h=make('h2',category)
+   h.append(make('small',rows[0].scene?'In this game':'Further study'))
+   const block=make('div',null,'group')
+   block.append(...rows.map(record))
+   list.append(h,block)
+ }
+ by('noResults').hidden=found.length!==0
+ by('more').hidden=found.length<=limit
+ by('count').textContent=found.length+' '+(found.length===1?'term':'terms')+' · '+found.filter(e=>e.scene).length+' in this game'
+ if(reset&&scrollY>by('list').offsetTop-120)document.querySelector('main').scrollIntoView()
+}
+by('more').onclick=()=>{limit+=50;update(false)}
+by('reset').onclick=()=>{search.value=scope.value=topic.value='';update();search.focus({preventScroll:true})}
+search.oninput=scope.onchange=topic.onchange=()=>update()
+search.value=new URLSearchParams(location.search).get('q')||''
+update()
+</script>
+</body>
+</html>

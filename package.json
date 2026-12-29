@@ -1,0 +1,42 @@
+{
+  "name": "ramayan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "build:pages": "npm run check && vite build --mode pages --outDir dist-pages",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "npm run build && node tests/play.mjs",
+    "test:credits": "node tests/credits.mjs && node tests/credits-music.mjs && node tests/credits-motion.mjs",
+    "test:performance": "node --experimental-strip-types tests/frame-budget.mjs && node --experimental-strip-types tests/clock.mjs && node tests/touch-recovery.mjs && node tests/recovery.mjs && node tests/frame-times.mjs && node tests/scene-times.mjs",
+    "test:physics": "node --experimental-strip-types tools/bow/physics.mjs && node --experimental-strip-types tests/flight.mjs",
+    "guide": "node tools/guide/build.mjs",
+    "compare": "node tools/bow/reference.mjs",
+    "test:guide": "node tests/guide.mjs",
+    "test:rpg": "node --experimental-strip-types tests/rpg-rules.mjs && node tests/rpg-access.mjs && node tests/rpg-camera.mjs && node tests/rpg-encounter.mjs && node --experimental-strip-types tests/rpg-journey.mjs",
+    "test:epic": "node --experimental-strip-types tests/epic-progress.mjs && node tests/epic-shell.mjs && node --experimental-strip-types tests/epic-tour.mjs",
+    "test:setu": "node --experimental-strip-types tests/inscription.mjs && node tests/setu-marks.mjs",
+    "test:levels": "node --experimental-strip-types tests/epic-court.mjs && node tests/epic-road.mjs && node tests/epic-trail.mjs && node tests/epic-flight.mjs && node tests/epic-battle.mjs",
+    "test:bow": "node --experimental-strip-types tools/bow/physics.mjs && node tools/bow/limbs.mjs && node tools/bow/alignment.mjs && node tools/bow/motion.mjs && node tools/bow/framing.mjs && node tools/bow/transfer.mjs && node tools/bow/handoff.mjs && node tools/bow/sequence.mjs && node tools/bow/input.mjs && node tools/bow/orbit.mjs && node tools/bow/play.mjs",
+    "test:rama": "node tools/rama/body/check.mjs && node tools/rama/body/neck.mjs && node tools/rama/head/check-anchor.mjs && node tools/rama/hands/test.mjs && node tools/rama/hands/clearance.mjs && node tools/rama/wardrobe/check.mjs",
+    "test:world": "node tools/approach/check.mjs && node tools/lanka/check.mjs && node tools/setu/verify.mjs",
+    "test:picture": "node tests/picture.mjs",
+    "test:edges": "node tests/edge.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/cinzel-decorative": "^6.0.0",
+    "@fontsource/lato": "^6.0.0",
+    "@fontsource/noto-serif-devanagari": "6.0.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "playwright": "^1.58.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

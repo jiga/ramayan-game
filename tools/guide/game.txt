@@ -1,0 +1,508 @@
+@Space and geometry|Hobart and William Smith · Computer graphics|https://math.hws.edu/eck/cs424/graphicsbook-1.2/glossary.html
+>leap|scene|src/leap/chase.ts
+Coordinate system|Three axes give each point a location relative to an origin.|Hanuman moves right on positive X, up on positive Y and forward on negative Z.
+Vector|A group of components can describe a direction, a displacement or a velocity.|The camera subtracts its eye position from a selected point to get an aim direction.
+Unit vector|A vector of length one gives direction without a distance.|The flight control normalizes the pointer ray before it finds its intersection.
+Ray|A half-line starts at a point and extends in a direction.|A click sends a ray from the current camera into the world.
+Plane|A flat mathematical surface extends in two dimensions.|The aiming plane passes through the next wheel, perpendicular to the course.
+Ray–plane intersection|A position where a ray passes through a flat surface.|Click left of a wheel. Hanuman pursues that position, including any aiming error.
+World space|All objects use the same reference frame for their positions.|The camera boom compares its height to the landscape in metres.
+Translation|An object changes position while it retains its shape.|The camera travels forward with the hero.
+Rotation|An object turns around an axis.|A bank rolls the camera slightly about its viewing axis.
+Radians|An angle of one radian spans an arc as long as the radius.|The camera rolls by about 0.097 radians at maximum bank.
+>bow|scene|src/bow/physics.ts
+Dot product|This scalar measures how strongly two vectors align.|The moving-sphere test uses it to tell whether two bodies approach.
+Vector norm|The length of a vector gives its magnitude.|The bow solver measures how far the moving target will be at interception.
+Scalar|A single value has size without direction.|Arrow mass and shot age use one number each.
+Interpolation|Estimate an intermediate value from known endpoints.|The first contact fraction locates the strike between two arrow positions.
+Linear interpolation (lerp)|The value moves along the straight segment between endpoints.|The volley places the impact at the fraction of a step where two bodies first touch.
+>setu|normals|src/setu/support.ts
+Triangle|Three noncollinear points make the simplest flat face.|The bridge tests a sole against the triangles that form the stone.
+Barycentric coordinates|Three weights describe a point relative to the corners of a triangle.|The support query interpolates stone height under a foot.
+Spatial partition|A spatial index divides a large search area into smaller regions.|A grid limits the number of triangles the foot solver has to inspect.
+>leap|depth|src/leap/relief.ts
+Axis-aligned bounding box (AABB)|A box aligned with the coordinate axes bounds an object.|The terrain pass skips meshes that lie outside the flight corridor.
+Height field|A grid stores the elevation of a surface.|The flight camera and pilot probe a ground grid with 25 cm spacing.
+Rasterization|A triangle becomes a set of samples on a grid.|The relief pass writes the highest surface at each covered cell.
+Resolution|The number of samples determines how much spatial detail a grid can retain.|Four samples per metre set the resolution of the terrain probe.
+@Projection and cameras|MDN · Model, view and projection|https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection
+>leap|depth|src/leap/chase.ts
+Projection|A camera maps a 3D point to the image plane.|See the same wheel grow as Hanuman closes the distance.
+Perspective camera|A more distant object occupies less of the image.|The nearest gate expands while the next one remains small.
+Field of view (FOV)|The angle of the visible scene changes the apparent size of objects.|The flight lens opens wider under thrust.
+Aspect ratio|The ratio of image width to height affects framing.|A portrait screen moves the camera farther back to fit the hero.
+View direction|A line from the camera to its focus sets the direction of the shot.|The focus moves ahead of the hero and responds to vertical speed.
+Camera roll|A camera turn about the optical axis tilts the horizon.|Bank right and watch the horizon ease back after release.
+Unprojection|An image coordinate and depth map back into 3D.|A cursor position becomes a point along a world-space aiming ray.
+Normalized device coordinates (NDC)|After perspective division, WebGL maps the visible axes to the range −1 to 1.|Pointer coordinates start at the top left. The game flips Y before unprojection.
+>leap|motion|src/camera.ts
+View matrix|A transform expresses world coordinates from the camera’s point of view.|The post-process reconstructs where a surface was in the previous frame.
+Projection matrix|A matrix represents the lens and depth range.|The motion pass stores the previous product of the projection and view matrices.
+Homogeneous coordinates|A fourth component lets one matrix represent projection and translation.|The post-process divides by W to recover a 3D position.
+Perspective divide|The GPU divides clip coordinates by W to form normalized coordinates.|Camera reprojection divides by W a second time for the earlier image.
+Clip space|The region after projection determines which geometry can appear in the image.|The light pass suppresses the sun when its projection lies behind the camera.
+View space|The camera sits at the origin of this reference frame.|The occlusion pass compares the depth of nearby points in camera space.
+>leap|depth|src/camera.ts
+Depth buffer (Z-buffer)|Each pixel stores the depth used to resolve visibility.|Switch to Depth. Near surfaces appear brighter in this diagnostic view.
+>leap|motion|src/camera.ts
+Reprojection|Map a point into another camera view or time.|The motion view shows displacement due to camera movement.
+>leap|scene|src/leap.ts
+Near and far planes|Two distances limit the depth range of the camera.|The flight lens uses 0.11 m and 412 m. The sky has its own depth treatment.
+View frustum|The camera can see a truncated pyramid of space.|The flight scene limits the draw distance and fades distant gates.
+Screen space|Coordinates refer to the displayed image instead of the world.|Gate positions reported for input tests use fractions of the screen.
+@Camera direction|Godot · Third-person spring arm|https://docs.godotengine.org/en/4.4/tutorials/3d/spring_arm.html
+>leap|scene|src/leap/chase.ts
+Chase camera|A camera follows a moving subject from behind.|Launch from the hover. The opening angle moves into a trailing view.
+Camera boom|An offset places the eye some distance from the subject.|The boom extends with speed and screen shape.
+Camera collision|The camera moves to avoid a physical obstruction.|Above a crest, the camera rises and retracts when the ground blocks its path.
+Camera lag|A controlled delay lets a camera catch up to its target.|Change direction quickly. The camera follows the pilot with a short bounded delay.
+Look-ahead|The camera points slightly ahead to show the expected route.|The flight view leaves room above Hanuman for the next gate.
+Camera shake|A short offset conveys the force of a hit.|A rock contact disturbs the camera. Reduced motion removes this effect.
+>bow|scene|src/bow/director.ts
+Over-the-shoulder camera|A viewpoint just behind a shoulder keeps the player and target in the same frame.|In Rama’s Bow, press C or tap the camera to see Lanka over his right shoulder.
+Close-up|A tight view isolates a detail or action.|In the opening side view, press Z to inspect Rama’s fingers, jaw and eyes.
+@Camera direction|Three.js · PerspectiveCamera|https://threejs.org/docs/pages/PerspectiveCamera.html
+>bow|scene|src/bow/director.ts
+Lens shift|An off-axis projection moves the subject away from the frame center.|Rama’s eyes keep their place as the lens follows the arrowhead on different screens.
+Tracking shot|A moving camera follows a particular subject.|Draw fully and release. The view tracks the arrow above the water.
+Time dilation|A change in the simulation rate makes an event last longer on screen.|A charged shot slows around the point of impact.
+Spherical interpolation (slerp)|An orientation follows a smooth arc between rotations.|A quaternion blend connects the archer and arrow cameras.
+Quaternion|Four components can encode a 3D rotation without an Euler angle sequence.|The bow camera blends two orientations during a follow shot.
+>setu|scene|src/setu/lens.ts
+Framing|The camera places subjects within the picture.|Both coasts and the outermost stones stay inside the puzzle view.
+View offset|An off-centre projection moves the frame without moving the world.|The puzzle camera reserves space for controls at the top and bottom.
+Camera blend|Two shots join through intermediate positions, angles or lens settings.|The camera descends from the puzzle view to follow the runners.
+@Models and assets|Khronos · glTF 2.0 specification|https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html
+>leap|scene|src/leap/hanuman.ts
+Asset|A file supplies content to the game.|The flight chapter loads a local character model.
+glTF|A format for exchanging 3D scenes, materials, meshes and animation data.|The game loads the hero through a glTF loader.
+GLB|The binary form of glTF can carry geometry and textures together.|Hanuman’s GLB contains his mesh, skeleton and embedded maps.
+Scene graph|A tree organizes objects so children can inherit parent transforms.|The skeletal model sits beneath the hero group.
+Node|An entry in the scene graph holds a transform and optional content.|The loader visits each model node to find body surfaces and cloth.
+Mesh|Connected vertices form the visible surface of an object.|The hero includes the body, ornaments, crown and simulated cloth.
+Skinned mesh|A mesh changes shape as its bones move.|The same body bends at the hip, shoulder and wrist.
+Material|Surface properties determine how a mesh responds to light.|The silk has its own physical material and sheen.
+Skeleton|A hierarchy of joints deforms one or more meshes.|Hanuman’s rig uses 22 joints.
+Instance|A repeated asset can share data with other copies.|A fresh flight creates its own pose from the loaded model.
+>leap|normals|src/leap/hero/surface.ts
+Vertex|One point supplies position and optional surface attributes.|The muscle pass changes selected vertex positions under load.
+Vertex attribute|One channel carries a piece of data for each vertex.|Positions, normals, joint indices and weights have separate channels.
+Index buffer|An array of vertex references describes faces without duplicating shared corners.|The muscle pass reuses the body’s triangle indices for its normal calculation.
+Surface normal|A perpendicular direction describes which way a surface faces.|The inspector estimates this direction from depth. The rig also stores mesh normals.
+Vertex normal|A direction at each vertex helps light flow smoothly across triangles.|The muscle shapes update normals as well as positions.
+Morph target|A second shape supplies position changes for the same set of vertices.|Three targets add arm tension and breathing to the character.
+Blend weight|A coefficient sets how much of one shape contributes to the result.|The chest and arm weights respond to different signals.
+Bind pose|The undeformed rig gives the reference for skin deformation.|The muscle pass uses the inverse bind matrices to locate bones in the base pose.
+Skin weights|Weights determine how much each joint moves a vertex.|Surface flex respects the existing shoulder and elbow weights.
+>setu|scene|src/setu/materials.ts
+Mesh compression|A compact mesh representation reduces the size of the stored data.|The vanara loader decodes geometry with meshoptimizer.
+Texture loader|A loader converts an image into a texture available to the renderer.|The coast uses local sand, sandstone and rock maps.
+>bow|scene|src/bow/shape.ts
+Procedural modeling|Code creates geometry from parameters.|A profile turns into a carved shape around an axis.
+Topology|The connection order of vertices determines how a surface fits together.|The patch builder links each grid cell with two triangles.
+UV coordinates|Two surface coordinates select a place in a texture.|Stone and metal use different texture scales on the same kind of shape.
+Lathe|A cross-section rotates around an axis to form a surface.|The temple domes use revolved profiles.
+Spline|A curve follows a series of control points.|Curved details follow sampled paths.
+Catmull–Rom curve|A smooth interpolating spline passes through its control points.|The geometry builder uses this curve for narrow bent metal details.
+Vertex color|A color stored on each vertex can tint the material.|The bow and temple pieces carry their own tints into a merged mesh.
+Geometry batching|Several pieces with the same material can share one mesh.|The bow combines ornamental parts before it sends them to the renderer.
+@Materials and light|Google Filament · Physically based shading|https://google.github.io/filament/main/filament.html
+>bow|scene|src/bow/surfaces.ts
+Physically based rendering (PBR)|A material model relates reflected light to surface properties and the viewing angle.|Compare the bright bow trim with the diffuse leather grip.
+Base color|The main color input supplies a diffuse tint or the reflection color of a metal.|The rosewood map preserves its grain as the bow moves.
+Metalness|A material parameter separates metallic and nonmetallic surface response.|The engraved gold and wooden limbs use different metalness values.
+Roughness|A rough surface spreads a reflection across more directions.|Compare broad reflections on leather with tight highlights on gold.
+Specular reflection|A reflected highlight depends on the light direction, surface angle and view.|Move the bow and watch the highlight shift across its curve.
+Diffuse reflection|A matte surface sends light in a broad range of directions.|The stone terraces retain more even brightness than the metal trim.
+Normal map|A texture perturbs surface normals without changing the silhouette.|Fine metal ridges catch the sun without a separate mesh for each scratch.
+Bump map|A height signal alters the apparent surface slope.|The palace frieze uses bump detail in addition to stepped geometry.
+Ambient occlusion map|A baked texture estimates how much surrounding geometry blocks ambient light.|Surface maps darken crevices in the old stone.
+Clearcoat|A second glossy layer can make a polished surface catch a sharp reflection.|The surface of each eye reflects the light above the iris.
+Channel packing|Separate material properties occupy different channels of one image.|The stone material uses the same packed map for roughness and occlusion.
+>leap|scene|src/leap/hero/surface.ts
+Anisotropy|The reflection stretches along a preferred surface direction.|Hanuman’s hair responds differently along and across its strands.
+>leap|scene|src/leap/hanuman.ts
+Sheen|A soft highlight at glancing angles suggests fine surface fibres.|Watch the red silk change brightness during a bank.
+>leap|scene|src/leap/horizon.ts
+Fresnel effect|A surface can reflect more light at shallow viewing angles.|The sea reflects more of the sky near the horizon.
+Directional light|Parallel light rays approximate a distant source.|The flight sun casts the hero’s shadow across the water.
+Hemisphere light|Two broad light colors approximate light from the sky and ground.|The sky fill cools as the flight enters the squall.
+Shadow map|A depth image from the light’s view records which surfaces block direct light.|The coast and moving bodies shade the water.
+Shadow bias|A small depth adjustment reduces false self-shadowing.|The sun uses both depth and normal offsets.
+Aerial perspective|Air reduces contrast and changes the color of distant objects.|Distant cliffs fade toward the same sky the camera sees.
+Planar reflection|A mirror camera renders the world from the opposite side of a plane.|Ripples distort the reflected palace, terrain and sky.
+>leap|scene|src/main.ts
+Image-based lighting (IBL)|A panoramic image supplies incoming light from many directions.|A shared beach sunrise lights the three chapters.
+High dynamic range (HDR)|Bright and dark light values can coexist before display conversion.|The shared environment contains a wider range than a standard display image.
+Equirectangular map|Longitude and latitude unfold a spherical view onto a rectangle.|The light probe uses this mapping to sample the environment.
+Percentage-closer filtering (PCF)|Multiple shadow comparisons soften the edge of a projected shadow.|The renderer uses a soft PCF shadow filter.
+>leap|bloom|src/leap.ts
+Point light|Light radiates from a position and weakens with distance.|A warm light follows the nearest wheel and brightens the hero at the crossing.
+@Materials and light|OpenAI · Building Afterlight|https://developers.openai.com/blog/building-afterlight-with-astra
+>bow|scene|src/bow/daylight.ts
+Global illumination (GI)|Light that reflects between surfaces contributes to the light in a scene.|Press G to compare the shaded part of the gate and the underside of the bow arm.
+Direct illumination|A light source reaches a surface without an intermediate reflection.|The sun and visible palace windows still shine when you switch off bounced light.
+Indirect illumination|A surface receives light after it reflects from another surface.|The archery chapter stores up to five bounces from the palace and bridge.
+Light probe|A sample in space records the light that reaches a moving object.|A grid of 10,175 samples covers the archery platform.
+>leap|scene|src/leap/skylight.ts
+Irradiance|The power that arrives at a surface per unit area depends on its orientation.|The flight grid estimates light at ten heights above the coastline.
+>setu|scene|src/setu/bounce.ts
+Colour bleeding|Reflected light picks up some of the colour of the surface it hit.|The lit path on the stones casts warm light onto the runners.
+>bow|scene|src/main.ts
+Native resolution|The renderer uses the display pixels available to the game window.|Pause to see the actual width and height. Press N to compare with Performance.
+@Materials and light|Godot · Reflection probes|https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/reflection_probes.html
+>bow|scene|src/bow.ts
+Reflection probe|A camera records the surroundings from one position for use in reflections.|The gilded bow reflects a view from above the bridge. Turn the camera to see the highlights move.
+@Materials and light|NVIDIA · Soft shadows|https://developer.download.nvidia.com/whitepapers/2008/PCSS_Integration.pdf
+>bow|scene|src/rama/skin.ts
+Penumbra|The soft edge of a shadow lies where part of the source still reaches the surface.|The curls cast a wider shadow on the back than at the hairline.
+Percentage-closer soft shadows (PCSS)|The distance to a light blocker sets the width of a shadow filter.|The skin shader checks twelve depths, then samples the shadow across a disk.
+@Waves and fluids|NVIDIA · Water caustics|https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-2-rendering-water-caustics
+>setu|scene|src/setu/caustics.ts
+Caustics|Bent or reflected rays form bright patterns where the light concentrates.|Watch the bands of light on the sand between the moving stones.
+>setu|scene|src/setu/sea.ts
+Refraction|A ray changes direction when it crosses a boundary between materials with different refractive indices.|The surface bends the view of the seabed as the waves pass.
+@Materials and light|PBRT · Path tracing|https://pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/Path_Tracing
+>bow|scene|tools/bow/daylight/trace.cpp
+Monte Carlo path tracing (path tracing)|A renderer samples many light paths to estimate the light at a surface.|The bridge bake starts at the actual mesh vertices and traces light paths back to their sources.
+Next event estimation (NEE)|At a surface hit, the renderer checks whether light can arrive directly from a source.|The tracer tests the path to the sun from each surface that faces it.
+@Materials and light|PBRT · Sampling|https://pbr-book.org/4ed/Monte_Carlo_Integration/Improving_Efficiency
+>bow|scene|tools/bow/daylight/trace.cpp
+Russian roulette (probabilistic path termination)|A renderer randomly ends some paths and increases the weight of those that continue.|The tracer keeps 45 percent of the eligible paths after the second surface hit.
+@Render pipeline|MDN · WebGL performance|https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices
+>leap|scene|src/main.ts
+WebGL 2|The browser exposes a programmable 3D graphics interface.|The game requests a WebGL 2 context on one canvas.
+Canvas|A browser drawing surface receives the final pixels.|The three chapters reuse one canvas. Text and controls sit above it.
+Graphics context|The context holds the state of the rendering device.|The game creates one context and keeps it during chapter changes.
+Pixel ratio|A ratio links display pixels to layout units.|Native follows the display. Performance limits the buffer to 3.2 million pixels.
+Drawing buffer|A memory area holds the pixels for presentation.|Test mode preserves the buffer so a capture can read it after the frame.
+Resource disposal|The engine releases graphics resources when their owners no longer need them.|Chapter changes dispose of geometry, materials, shadows and skeleton buffers.
+Frame loop|A repeating callback updates and draws the active scene.|The browser schedules the next display frame with requestAnimationFrame.
+Frame time|The interval between frames determines the cadence a player sees.|A 60 Hz display has about 16.7 milliseconds between refreshes.
+>leap|scene|src/leap/islands.ts
+Hardware instancing|The GPU draws a mesh repeatedly with different transforms.|The game groups rocks, trees and foliage by model and coast sector.
+Frustum culling|The renderer skips objects outside the camera’s view.|Separate coastal groups let the renderer reject a region behind Hanuman.
+Bounding sphere|A sphere encloses a group of points for fast visibility checks.|The island builder computes a bound for each instance batch.
+Photogrammetry|Overlapping photographs can reconstruct the shape and appearance of a real object.|The coast uses prepared rock scans from Poly Haven.
+Anisotropic filtering|Extra texture samples retain detail on surfaces viewed at shallow angles.|The terrain textures stay more legible as they recede into the distance.
+Alpha test|A threshold discards nearly transparent fragments.|Leaf edges use this test to leave holes between the branches.
+>leap|scene|src/leap/horizon.ts
+Vertex shader|The GPU runs this program on the vertices of a draw.|Five wave components displace the ocean grid.
+Fragment shader|This program calculates values for a candidate pixel sample.|The sea combines sunlight, reflected geometry and foam.
+GLSL|The OpenGL shading language describes GPU calculations.|The game stores its water and sky programs alongside the scene code.
+Uniform|A value stays common to the shader invocations of a draw.|Time, the sun direction and the pilot’s position change between draws.
+Varying|A value passes from the vertex stage to the fragment stage through interpolation.|Each water fragment receives a slope from the ocean grid.
+Sampler|A shader uses a sampler to look up texture data.|The water reads the wave field, shore heights and reflected image.
+Mipmaps|A texture has smaller versions for lower detail or wider footprints.|A coarser copy of the shore map spreads foam beyond each rock.
+Texture wrapping|A rule defines how to read beyond the edges of an image.|The small wave texture repeats across the sea.
+Data texture|An image-like grid carries numbers rather than a visible picture.|The flight shader reads surface slopes and foam from four channels.
+Render target|An offscreen buffer holds the output of a render pass.|The ocean camera renders a reflection before the main view samples it.
+Orthographic projection|Parallel lines stay parallel regardless of distance.|The top-down pass maps the shore without perspective distortion.
+Depth write|A surface can update the depth buffer when it draws.|The sky disables depth writes so it cannot hide nearer objects.
+>setu|scene|src/setu/party.ts
+Procedural texture|A function produces texture values instead of loading a photograph.|The clothing code generates a fabric weave with a repeatable seed.
+Bilinear filtering|A lookup blends the four nearest samples on a grid.|The fabric texture uses a linear filter for close views.
+@Cinema and optics|NVIDIA · Camera motion blur|https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-27-motion-blur-post-processing-effect
+>leap|motion|src/camera.ts
+Post-processing|The renderer transforms an image after drawing the 3D scene.|The game combines depth, light and motion before display.
+Full-screen pass|A shader covers the entire output image.|The final pass runs on a full-screen quad.
+Multisample anti-aliasing (MSAA)|Multiple coverage samples soften jagged polygon edges.|The HDR target requests four samples up to nine million pixels on supported devices.
+Half-float buffer|A 16-bit floating-point channel can store light values above one.|The first pass can store intense sun highlights before tone mapping.
+Camera motion vectors|A two-dimensional displacement measures apparent motion caused by the camera.|The motion view reprojects static surfaces. It does not track every moving bone.
+Motion blur|A finite exposure blends light along motion paths.|The flight pass samples along camera motion and protects the near character.
+Depth rejection|A depth comparison prevents unrelated surfaces from blending together.|The camera filter rejects samples across a strong depth discontinuity.
+Shutter time|The exposure interval sets how much motion the image integrates.|The game scales the blur by elapsed time and caps its length.
+>bow|scene|src/camera.ts
+Depth of field|A lens can leave one distance sharper than another.|The camera pass approximates distant softness and keeps nearby action sharp.
+Focal distance|The focus plane determines which part of a scene stays sharp.|The chase view shifts focus from Rama’s bow toward the moving shaft.
+Aperture|A real lens opening affects exposure and blur.|The game uses an artistic blur control, without a calibrated physical f-stop.
+Vignette|The edges of a picture fall darker than its centre.|The lens reduces corner brightness without dimming the interface.
+Color grading|Changes to tone and color give related shots a consistent appearance.|The final pass cools shadows slightly and warms brighter surfaces.
+Dithering|A tiny variation in pixel values can hide visible tone steps.|The final shader adds a faint screen-space pattern after color conversion.
+@Light passes|NVIDIA · Volumetric light scattering|https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process
+>leap|light|src/camera.ts
+Light shafts|Bright rays appear when objects break up scattered light.|View the sun through the temple towers and palm leaves.
+Occluder|An object blocks another object or a light source.|The palace spires remove parts of the projected sunlight.
+Radial sampling|A filter takes samples toward or away from a common point.|The atmosphere pass samples toward the sun at 32 positions.
+Downsampling|A lower-resolution pass needs fewer samples to cover the same view.|Light shafts use one quarter of the width and height.
+>setu|ao|src/camera.ts
+Screen-space ambient occlusion (SSAO)|Nearby depths estimate which areas receive less indirect light.|Dark regions in the occlusion view indicate nearby surfaces that block ambient light.
+Screen-space derivative|Differences between adjacent fragments estimate how a value changes across the screen.|The camera pass reconstructs surface directions from depth.
+>leap|normals|src/camera.ts
+Cross product|The result is perpendicular to the two input vectors.|The normal view takes the cross product of two screen-space surface tangents.
+>bow|bloom|src/camera.ts
+Bloom|Bright light spreads into the surrounding image.|The fireballs, lamps and metal edges contribute different amounts of glow.
+Bright pass|A filter isolates stronger light values before a glow effect.|The bloom view shows the selected highlights on a dark background.
+Texture level of detail|A shader can explicitly choose a coarser image for a wider filter.|The camera blends several texture levels to create a small core and broad glow.
+>bow|scene|src/main.ts
+Tone mapping|A curve compresses a wide range of light intensities for a display.|The renderer uses the Three.js ACES filmic curve.
+Color space|Color numbers need a definition of the colors and brightness they represent.|The game performs light calculations before the final display conversion.
+@Time and motion|Glenn Fiedler · Fix Your Timestep|https://gafferongames.com/post/fix_your_timestep/
+>leap|scene|src/main.ts
+Simulation tick|A tick advances the simulated world by one step.|The game advances 120 physical steps for each simulated second.
+Fixed timestep|Every physics update covers the same time interval.|The game calls the simulation with 1/120 second at all display rates.
+Accumulator|A running total retains time that does not yet fill a complete step.|A partial tick carries into the next frame.
+Delta time (dt)|The elapsed time between two updates determines how far the state should advance.|A display frame can contain several smaller physics updates.
+Substep|A simulation can divide a long interval into shorter updates.|A steady 30 Hz frame covers four 120 Hz ticks.
+>setu|scene|src/main.ts
+Frame-rate independence|Equivalent inputs at the same simulated times should produce equivalent motion.|Compare stone turns with 30, 60 and 120 Hz display schedules.
+>leap|scene|src/main.ts
+Time clamp|A cap limits the work after a long delay.|The live loop accepts at most 120 milliseconds of elapsed time per frame.
+>bow|scene|src/main.ts
+Pause|The simulation can stop while the interface remains responsive.|Pause a held shot and resume. The archer should not fire on cancellation.
+@Camera direction|Three.js · OrbitControls|https://threejs.org/docs/pages/OrbitControls.html
+>bow|scene|src/bow/director.ts
+Orbit camera|The viewer moves around a point in the 3D scene.|Drag the camera icon to look around Rama. His feet and the arrow stay in place.
+Azimuth|An angle around a vertical axis sets the direction in the horizontal plane.|Drag the camera sideways to see the bow from the other side.
+Elevation angle|An angle above or below horizontal sets the height of the view.|Drag the camera vertically to inspect the position of the feet.
+Parallax|Objects at different depths shift by different amounts as the viewpoint moves.|Watch the quiver pass in front of the distant city as you orbit.
+@Archery animation|KSL International Archery · Shot sequence|https://www.kslinternationalarchery.com/Technique/ShotSequenceGallery/ShotSequenceGallery.html
+>bow|scene|src/rama/stance.ts
+Pivot point|A turn around a fixed location moves points farther from that location through a wider arc.|The upper body turns from the waist. The head moves with the body.
+>bow|scene|src/rama/body.ts
+Shoulder girdle|The collarbones and shoulder blades support the arms and move with the draw.|Watch the rear elbow rise and the shoulder rotate as the fingers reach the jaw.
+>bow|scene|src/rama/turn.ts
+Angular speed limit|An upper bound on rotation prevents an instantaneous change of direction.|Move the aim across the screen. The shoulders speed up, turn and slow down.
+@Materials and light|NVIDIA GPU Gems · Skin rendering|https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-14-advanced-techniques-realistic-real-time-skin
+>bow|scene|src/rama/skin.ts
+Subsurface scattering|Light enters a surface and emerges nearby, which softens the light boundary.|The skin shader approximates this effect by varying the softness with curvature and color.
+Surface curvature|The change in surface direction over a distance indicates how tightly the surface bends.|The shader estimates curvature from nearby surface normals.
+Microgeometry|Tiny surface features affect the shape of a reflection.|The skin shader keeps fine pore detail in the highlights and uses a smoother normal for diffuse light.
+@Cloth and constraints|Macklin, Müller and Chentanez · XPBD|https://matthias-research.github.io/pages/publications/XPBD.pdf
+>bow|scene|src/rama/wardrobe/sheet.ts
+Extended position-based dynamics (XPBD)|A constraint solver accounts for how much a link yields under load.|Rama’s silk uses links between points to resist stretch, shear and sharp folds.
+Compliance|The inverse of stiffness describes how far a constraint yields under a force.|The cloth solver allows different amounts of movement for different types of links.
+Self-collision|Parts of one object resist passage through each other.|When a fold doubles back, the solver separates distant parts of the same sheet.
+>bow|scene|src/rama/wardrobe/contact.ts
+Collision capsule|Two points and a radius define a rounded volume around a moving part.|Tapered shapes follow the arm, ribs and quiver to keep the shawl outside the body.
+@Cloth and constraints|Macklin and colleagues · Small Steps in Physics Simulation|https://matthias-research.github.io/pages/publications/smallsteps.pdf
+>bow|scene|src/rama/wardrobe/sheet.ts
+Solver iteration|One pass reduces errors in a set of constraints.|Five passes adjust the cloth points in each short step.
+@Archery animation|World Archery · Recurve|https://www.worldarchery.sport/sport/equipment/recurve
+>bow|scene|src/bow/weapon.ts
+Nock|The notch at the tail of the arrow fits on the string.|Both string segments meet the arrow tail. Watch it travel forward with the string.
+Nocking point|This position on the string sets the height of the arrow.|At full draw the nocking point sits beside Rama’s jaw.
+Anchor point|An archer uses a consistent facial reference at full draw.|Rama draws the right hand back toward the jaw on every full shot.
+Arrow rest|A small support carries the shaft on the bow.|A hinged horn support moves forward to let the feathers pass.
+Riser|The central part of a bow connects the two flexible limbs.|The gold bands sit above and below the leather grip.
+>bow|scene|src/bow/limbs.ts
+Bow limb|The upper and lower parts flex under string tension.|The carved limbs bend along 36 intervals apiece as you draw.
+String length constraint|The two ends must move so the cord retains its length.|The upper section measures 707 mm and the lower section measures 873 mm. The two limbs have equal lengths.
+>bow|scene|src/bow/physics.ts
+Brace height|At rest the bowstring stands a set distance from the grip reference point.|Rama’s string settles 207 mm behind the rest in the bow plane.
+Draw length|A chosen point on the bow sets the distance to the nock at draw.|In this model the distance from the nock to the rest grows from 59 cm to 81.5 cm.
+Power stroke|The string transfers stored energy to the arrow before they separate.|At full draw the string drives the shaft through 608 mm.
+@Archery animation|World Archery · Recurve technique|https://documents.worldarchery.org/Media/Information_Sheets/003_Guide_to_Recurve_Technique.pdf
+>bow|scene|src/rama/body.ts
+Shoulder alignment|The shoulders and bow arm form a stable support for the shot.|The wrist positions guide two arms with fixed bone lengths.
+Expansion|The archer maintains tension and continues to open the line between the two arms.|The draw elbow settles behind the shaft during the last part of the draw.
+>bow|scene|src/rama/hands.ts
+Split-finger hook|The draw hand holds the string on both sides of the nock.|Rama uses his index finger above the arrow and his middle finger below. The lower pair curl toward the palm.
+Finger release|The drawing fingers relax so the bowstring can move forward.|The fingertips yield before the hand follows the jaw.
+@Archery animation|World Archery · Why arrows bend|https://www.worldarchery.sport/news/146270/why-do-arrows-bend
+>bow|scene|src/bow/weapon.ts
+Fletching|Feathers or vanes near the tail help stabilize an arrow.|The arrow has three vanes. One faces away from the grip.
+>bow|scene|src/bow/shaft.ts
+Shaft flex|A finger release can bend the shaft sideways.|The arrow body flexes while the tip follows its calculated path.
+@Archery animation|James Park · Flex in Free Flight|https://www.bow-international.com/features/technique/flex-in-free-flight/
+>bow|scene|src/bow/shaft.ts
+Vibration mode|An elastic object can oscillate in a characteristic shape.|The shaft uses two shapes. Their amplitudes fade as the arrow travels.
+Modal superposition|Several vibration patterns can combine in one object.|The first pattern bends the shaft. The second adds a smaller S curve after separation.
+@Projectile mechanics|Rapier · Continuous collision detection|https://rapier.rs/docs/user_guides/javascript/rigid_body_ccd/
+>bow|scene|src/bow/physics.ts
+Mass|Mass measures resistance to a change in velocity.|The simulated arrow mass is 0.036 kilograms.
+Spring constant|A stiffness parameter relates extension to restoring force in a linear spring.|The bow uses a stiffness of 794 newtons per metre in its draw model.
+Elastic potential energy|A stretched linear spring stores energy proportional to the square of its extension.|Hold a draw. More extension stores more energy.
+Kinetic energy|An object in motion carries energy proportional to mass and speed squared.|The arrow receives 84 percent of the modeled draw energy at launch.
+Ballistics|A projectile follows a path under forces after release.|The shaft flies freely after its initial direction and speed are set.
+Initial velocity|A speed and direction define the motion at launch.|A short draw sends the shaft out more slowly than a full draw.
+Gravity|A downward acceleration bends the trajectory.|The arrow and fireballs use a downward acceleration of 9.81 metres per second squared.
+Linear drag|The resistance in this model is proportional to velocity.|The shaft loses forward speed as it travels.
+Analytical integration|A formula advances a state directly under stated assumptions.|The flight function solves constant gravity with linear drag over each interval.
+Interception|A moving projectile must meet its target at a future time and place.|The shot solver predicts a future point on the fireball’s arc.
+Lead|An aim point can lie ahead of the target’s present position.|The solver uses the predicted position only to establish the launch direction.
+Bisection|Repeatedly halve a bracket to refine a numerical solution.|The archer searches for the time when the arrow can reach the moving fireball.
+Relative motion|Subtract two bodies’ motion to describe one from the other’s frame.|An arrow and a fireball can both travel between checks.
+Collider|A mathematical shape represents the part of an object that can touch another.|The fireball has a collision radius distinct from its wide trail.
+Continuous collision detection (CCD)|A swept test searches the path between two simulated positions.|The arrow tip and a moving fireball can collide between ticks.
+Tunneling|A fast object can skip across a target if the game tests only its endpoints.|The sweep catches a hit even when both sampled endpoints lie outside the target.
+Time of impact (TOI)|The earliest contact time determines which event happens first.|A fireball that already struck the bridge cannot count as an interception.
+Swept sphere|A sphere follows a segment to test the space covered during one step.|The arrow test includes both the arrowhead and fireball radii.
+Shock front|An expanding disturbance travels outward from an event.|A charged impact reaches nearby fireballs only when its pulse arrives.
+Event queue|A set of pending actions can be processed in a defined order.|The volley resolves candidate impacts by their fractional time within a step.
+>bow|scene|src/bow/contacts.ts
+Broad phase|Cheap tests remove unlikely collision pairs.|A box around the arrow segment rejects distant rocks.
+Narrow phase|A detailed test decides whether a candidate actually touches.|The arrow ray checks the remaining geometry.
+Raycast|A ray query locates where a direction meets a surface.|Aim low to strike the bridge or the moving water.
+Collision response|The game changes the simulated state after contact.|A stone impact consumes the arrow before it can reach a farther target.
+@Forces and balance|Glenn Fiedler · Spring physics|https://gafferongames.com/post/spring_physics/
+>setu|scene|src/setu/dynamics.ts
+Rigid body|A body moves and rotates without changing its own shape.|A slab turns, rises and tilts as one solid piece.
+Degrees of freedom (DOF)|Independent coordinates describe the movement the solver allows.|A stone can turn, rise and tilt on two axes. Its horizontal centre stays fixed.
+Torque|A twisting effect changes angular momentum.|A left drag turns a stone the opposite way from a tap.
+Moment of inertia|Rotational inertia controls the angular acceleration caused by a torque.|A corner slab has slightly more modeled inertia than a straight slab.
+Angular velocity|The rate of rotation gives both speed and direction.|A second input can arrive while the stone still has spin.
+Damping|Resistance drains motion from an oscillation.|The stone settles without a fixed animation end time.
+Restoring force|A force can return a displaced object toward equilibrium.|A submerged corner gets extra upward pressure.
+Equilibrium|The forces and torques balance in a resting state.|A floating stone seeks a level that moves with the waves.
+Overshoot|Momentum can carry an object past the intended endpoint.|Turn a stone once. It rotates beyond the quarter turn and eases back.
+Impulse|A short transfer of momentum changes velocity.|A landing foot sends a brief downward impulse into the slab.
+Lever arm|Force applied away from a pivot can rotate the body.|A foot near an edge tips the stone more than the same step at its centre.
+Heave|A floating object moves up and down.|Stone height responds to waves and runner weight.
+Roll|A lateral tilt lowers one side and raises the other.|A load on one side of a slab changes its tilt.
+Pitch|Rotation about a transverse axis tips an object forward or backward.|Different water heights under opposite edges pitch the stone.
+Yaw|A body turns about its vertical axis.|Each quarter turn changes the direction of a path.
+Buoyancy|Immersion produces an upward force in a fluid.|The bridge samples four submerged points on each slab.
+Coupled oscillators|Motion passes between bodies through forces that depend on their relative states.|A stone rocks slightly when a neighboring stone moves.
+Semi-implicit Euler integration|The solver updates velocity before it advances position.|Bridge spin changes before the new angle uses it.
+Quadratic damping|Resistance increases with the square of speed.|Faster stone turns lose spin more quickly.
+@Flight dynamics|Rapier · Rigid bodies|https://rapier.rs/docs/user_guides/javascript/rigid_bodies/
+>leap|scene|src/leap/flight.ts
+Velocity|A change in position per unit time includes direction.|Release a turn. Hanuman keeps moving sideways while his lateral speed falls.
+Speed|Speed describes how fast an object travels.|The flight display converts forward speed from metres per second to kilometres per hour.
+Acceleration|The rate of change in velocity sets how quickly motion can respond.|A new destination changes the steering force without moving the hero instantly.
+Thrust|A driving force adds forward momentum.|The launch starts with a strong push that weakens as Hanuman gains speed.
+Lift|A force across the flow can support weight and change a flight path.|The game models powered lift. A bank redirects part of that force sideways.
+Bank angle|A flying body leans into a turn.|Use the left or right arrow. The body leans before it returns to level flight.
+Crosswind|Air moving across the intended path changes the flight direction.|In the gorge, the same gust moves the rain and nudges Hanuman.
+Control authority|The available steering force limits how sharply the pilot can turn.|The game varies the maximum sideways correction with speed.
+Energy transfer|Motion can exchange kinetic and potential energy.|Hold Space to dive. The descent contributes to forward speed.
+Rebound|An impact can reverse part of the incoming velocity.|A fast dive into a wave pushes Hanuman upward and slows him.
+Collision volume|A set of probes approximates the space a moving body occupies.|The mountain test covers the torso, extended limbs and mace rather than a single point.
+Clearance|The shortest permitted separation keeps surfaces from intersecting.|The low flight pose lifts the shoulder as the water approaches.
+Collision cooldown|A short interval prevents repeated consequences from one continuous contact.|A rock still constrains the body during recovery, but one strike does not repeat every tick.
+Swept crossing|A segment can pass a boundary between two samples.|The game measures the actual offset at the instant Hanuman crosses each gate plane.
+Control target|A requested state gives a controller a position to pursue.|Click near a gate edge. The pilot moves toward that ray instead of the ring centre.
+@Waves and fluids|NVIDIA · Water simulation|https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models
+>leap|scene|src/leap/flight.ts
+Wave amplitude|The size of an oscillation controls the vertical excursion of one component.|The five long wave components have different heights.
+Wave number|The phase change per metre determines a wave’s spatial frequency.|Larger wave numbers give the sea shorter ripples.
+Phase|Phase locates a point within a repeating cycle.|A crest travels past a stationary world coordinate as the phase changes.
+Superposition|Several displacements add together to form one surface.|The flight and sea code share a list of wave directions and amplitudes.
+>leap|normals|src/leap/horizon.ts
+Displacement|Changing vertex positions changes the actual surface shape.|The offshore grid rises and falls under the sea shader.
+Surface slope|The height gradient tells the renderer how to tilt the surface normal.|A turn changes which wave faces reflect the sun into the camera.
+Specular lobe|A reflection model spreads a highlight around its strongest direction.|A broad glow and a tighter sparkle share the path of the sun on the sea.
+Whitecap|A breaking crest exposes a patch of foam.|Wave steepness and small surface disturbances shape the bright patches.
+Wake|A moving object leaves a disturbance behind it.|Dive close to the sea and watch two lines of disturbed water fan outward.
+>setu|scene|src/setu/sea.ts
+Bathymetry|A map records underwater terrain and depth.|The coastal scan supplies the near-shore depths for the bridge scene.
+Shallow water shading|Color and transparency depend on how much water lies over the ground.|Look for the color change around the island rocks.
+>setu|scene|src/setu/ripples.ts
+Wave equation|A local height difference can propagate a disturbance across a surface.|Turn a slab and watch the disturbance travel away from it.
+Finite differences|Nearby samples approximate a continuous rate of change.|The bridge computes surface slopes from neighboring water cells.
+Discrete Laplacian|A sample and its neighbors estimate local curvature.|Four neighboring heights change the vertical velocity of one cell.
+Absorbing boundary|Extra damping at a simulation edge reduces artificial reflections.|The last twelve grid cells slow the returning ripples.
+Bilinear interpolation|Blend four samples according to a point’s fractional position on a grid.|The stone solver samples the water between grid cells.
+Particle pool|A fixed collection of reusable slots limits allocation during an effect.|Up to 448 water droplets share one instanced mesh.
+>leap|normals|tools/landscape/swell.py
+Frequency spectrum|A spectrum describes how much variation occurs at different scales.|The wave tool distributes detail across wind-aligned spatial frequencies.
+Fast Fourier transform (FFT)|This algorithm converts a sampled signal between spatial and frequency representations.|The asset tool prepares the fine wave slopes before the game runs.
+@Character animation|Epic · Skeletal animation|https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-animation-system-in-unreal-engine
+>leap|scene|src/leap/hero/pose.ts
+Rig|A set of controls connects movement to a character’s geometry.|Joint rotations change the spine, legs, arms and tail together.
+Bone|A transform in the skeleton influences one region of the mesh.|Each of six tail joints responds after its parent.
+Joint|A connection between body parts gives them relative movement.|The wrist rotates while the hand keeps hold of the mace.
+Forward kinematics (FK)|A parent pose determines where its child joints end up.|The mace grip follows the spine, shoulder, elbow and wrist.
+Local space|A point has coordinates relative to an object or parent.|The arm solver converts acceleration into the character’s space.
+Articulated chain|A sequence of connected joints passes movement from one segment to another.|Follow the turn from the tail root to its tuft.
+Secondary motion|A body part responds to another movement with its own delay.|The mane and mace lag behind a bank reversal.
+Procedural animation|A program constructs a pose from the current state.|Airspeed, climb, turn and contact determine Hanuman’s pose.
+Pose blending|Contributions from different movements combine into a single posture.|Launch, glide and low flight overlap as Hanuman gains speed.
+Joint limit|A bound prevents a joint from rotating farther than intended.|The mace swing stays within a limited angle at the grip.
+Angular momentum|A rotating mass tends to keep turning until a torque changes it.|The mace continues to swing briefly when the pilot stops turning.
+Angular acceleration|The rate of change in angular velocity describes how rapidly a joint gains spin.|The wrist integrates torque and damping to change its rotation.
+Damped spring|Restoring force and resistance together pull a state toward a target.|The spine, head and legs respond at different rates.
+Damping ratio|A normalized measure describes how readily a spring oscillates around its target.|The pose solver uses different damping values for the roll and the arm response.
+Follow-through|Part of a motion continues after the main action ends.|Watch the hair and tail settle after a sharp bank.
+Anticipation|A preparatory pose makes an upcoming action easier to read.|The hero shifts from a suspended pose to an extended flight posture at launch.
+@Feet and terrain|Epic · Pose warping|https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine
+>setu|scene|src/setu/party.ts
+Inverse kinematics (IK)|Start with a desired endpoint, then solve the joints that can reach it.|The vanara ankle follows the stone while the hip and knee rotate.
+Two-bone IK|A pair of rigid segments must reach a target with their lengths intact.|The runner uses a thigh and lower leg to reach each support point.
+Pole direction|A preferred bend direction resolves an ambiguous joint pose.|Each knee bends toward travel instead of turning backward.
+Reach constraint|A limb has a maximum extension.|The pelvis lowers before a planted leg reaches full stretch.
+Pelvis compensation|The body adjusts its height to support the required foot poses.|Runner hips respond to uneven foot placements.
+Gait cycle|A repeated series of support and swing phases drives locomotion.|Each runner alternates the two feet on the bridge.
+>setu|scene|src/setu/passage.ts
+Foot planting|A foot maintains a stable contact during the support phase.|The foot retains its position relative to the rocking slab.
+Foot sliding|A support foot drifts across its contact surface.|The crossing solver stores a local landing pose to prevent this failure.
+Stance phase|The foot stays in contact and supports the body.|A planted foot changes world height with the stone beneath it.
+Swing phase|The free foot moves to the next support.|The foot follows a raised path between planned landings.
+Stride adjustment|The solver changes where a step lands to match travel.|Three planned contacts follow the straight or curved section of each stone.
+Tangent|A vector along a path indicates its local direction.|The game aligns the foot with the curve through the bend.
+Orthonormal basis|Three perpendicular unit vectors define a local orientation.|The runner’s foot uses the ground normal and the route direction.
+Contact point|A specific point on a surface supports another object.|The solver samples the rock beneath the sole before it accepts a landing.
+Penetration|Two solid surfaces occupy overlapping space.|The bridge tests heel and toe positions against the actual uneven stone.
+@Cloth and constraints|Blender · Cloth physics|https://docs.blender.org/manual/en/latest/physics/cloth/introduction.html
+>leap|scene|src/leap/hero/silk.ts
+Cloth simulation|A deformable surface responds to forces while its internal structure resists stretching.|Two separate silk panels move in the air.
+Particle grid|Connected points represent a continuous sheet.|Each silk end uses 27 rows of seven points.
+Verlet integration|Current and previous positions predict the next position under acceleration.|The cloth retains momentum after a fast change in direction.
+Pin constraint|A selected point stays attached to an anchor.|The shoulder brooch holds one end of the upper cloth.
+Distance constraint|A pair of points tends toward a chosen separation.|The solver limits how far neighboring silk points move apart.
+Rest length|The unstretched length gives a constraint its target distance.|Separate horizontal and vertical lengths preserve the panel proportions.
+Shear constraint|Diagonal resistance reduces the sideways distortion of a grid.|The cloth grid links opposite corners of each cell.
+Bend constraint|A connection across adjacent sections resists a sharp fold.|The solver also links nonadjacent rows.
+Constraint projection|Move points into positions that satisfy a geometric condition.|The solver pushes cloth points outside the body’s collision volumes.
+Capsule collider|A line segment with a radius forms a rounded volume.|Small capsules protect the silk along the curved tail.
+Collision proxy|A simpler shape approximates a detailed surface for a contact test.|The scarf solver tracks the legs, arm, tail and gada.
+Skinning|Each vertex follows a weighted combination of bone transforms.|The cloth’s collision guides follow the same weights as the visible tail.
+Aerodynamic drag|Moving through air produces force against the relative flow.|The loose silk reacts to launch and changes in direction.
+@Effects and feedback|Encyclopedia of Ludic Terms · Game feel|https://eolt.org/articles/game-feel/
+>leap|scene|src/leap/spray.ts
+Emitter|An effect source releases particles over time.|The rising mountain and low flight both release droplets.
+Particle lifetime|A particle stops contributing after a chosen age or event.|A spray particle fades as it falls toward the sea.
+Point sprite|A small image-like footprint represents one point in 3D.|The spray shader shades each drop by its distance from the centre.
+Billboarding|A visible surface can face the camera even when its centre moves in 3D.|Spray point sprites face the viewer while their centres follow physical arcs.
+>leap|scene|src/leap/squall.ts
+Weather volume|A region of the world controls local weather.|The gorge has rain, flatter light and stronger wind than the coast.
+Advection|A flow transports a visible effect through space.|The gust that changes the flight path also carries rain sideways.
+Particle recycling|Expired or distant particles can re-enter a useful volume.|The rain field wraps around the moving camera.
+>bow|scene|src/bow/sight.ts
+Reticle|A sight mark shows the intended aim.|The bow shows where the current shot can travel.
+Aim assist|The game helps interpret an imperfect input.|A valid sight solution accounts for target motion before release.
+>bow|scene|src/bow.ts
+Game feel|The relationship between an input and its response gives an action its character.|Compare the short draw with the sound, recoil and camera of a charged release.
+Wind-up|An action stores effort before release.|Hold the input and watch the arrow draw back.
+Recovery|A short period lets an action finish before it can repeat.|Rama must have another arrow ready before the next launch.
+Hit confirmation|An effect tells the player that contact occurred.|The score changes on a physical strike, after the shaft travels.
+Damage feedback|Visible or audible cues tell the player what a hit cost.|A fireball that reaches the bridge consumes a shield.
+Shot transition|A change of camera position or angle redirects the player’s attention.|A full draw cuts from Rama’s release to the shaft. The view returns to the bridge after impact.
+@Interaction and testing|Epic · Game terms|https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-terminology
+>setu|scene|src/setu/puzzle.ts
+Grid|Cells indexed by row and column form the board.|The three bridge puzzles use five columns and three rows.
+Connectivity|A valid link joins two compatible endpoints.|The gold path advances only when the next stone accepts its incoming edge.
+Path traversal|Follow a series of connected nodes to a destination.|The board traces exits until the path breaks or reaches Lanka.
+Goal state|A particular state satisfies the objective.|A route must exit the middle row on the far coast.
+>leap|scene|src/main.ts
+Heads-up display (HUD)|A layer above the scene shows the information needed for play.|The top counter reports gates, bridge progress or fireballs.
+Game state|The current data determines what the player can do next.|Loading, play, pause, victory and loss accept different actions.
+Input mapping|Different controls can request the same action.|Touch, keyboard and pointer actions reach one chapter interface.
+>bow|scene|src/main.ts
+Pointer capture|A pressed control can retain pointer events outside its bounds.|Dragging a bow or a stone continues until release or cancellation.
+Input cancellation|An interrupted action should leave a consistent state.|Pause a held arrow. It must return without firing.
+>leap|scene|src/camera.ts
+Reduced motion|A player preference can limit camera effects.|The camera respects reduced motion for its blur and shake.
+>leap|scene|src/main.ts
+Playtest|A player or test driver exercises the game to find problems.|The story test plays all three chapters through the normal inputs.
+>bow|scene|tests/play.mjs
+Regression test|Repeat a scenario to catch a defect that returns after a change.|The test checks for an arrow fired by a pause event.
+>leap|scene|tests/play.mjs
+Test oracle|A known expected result decides whether a test passes.|The clean flight must pass 16 gates without a rock contact.
+Touch emulation|A browser supplies touch events and a phone-sized viewport.|The suite includes a 390 × 844 run. It does not measure a physical phone.
+End-to-end test|A scenario exercises the whole path from input to visible outcome.|The test starts on the menu and finishes after three chapter victories.
+@Game audio|MDN · Web Audio|https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Web_audio_spatialization_basics
+>leap|scene|src/audio.ts
+Audio context|The browser provides a clock and a graph for real-time sound.|The first player gesture unlocks the sound system.
+Audio buffer|An array stores audio samples for playback.|The game creates a local air-noise buffer for short effects.
+Sample rate|The number of samples per second sets the audio time grid.|The buffer uses the browser audio context’s rate.
+Gain|A multiplier controls signal amplitude.|Wind gain rises with flight speed.
+Envelope|An effect’s strength changes over time.|Short pulses rise quickly and decay after impact.
+Oscillator|A periodic waveform supplies a tone.|A brief oscillator contributes to the confirmation chime.
+White noise|A random signal supplies broad frequency content.|A filtered noise signal gives the wind its texture.
+Low-pass filter|A filter attenuates high frequencies above its cutoff.|The rush of air becomes brighter as flight speed increases.
+Band-pass filter|A filter emphasizes a selected frequency range.|A separate higher band conveys sea spray and rain.
+Stereo panning|A signal can move between the left and right channels.|The rush of wind shifts with bank angle.
+Parameter automation|The audio system changes a parameter against its own clock.|A time constant smooths changes to the wind level.
+Audio loop|A recorded segment can repeat during play.|The original 64-second instrumental score repeats across chapters.

@@ -1,0 +1,131 @@
+@Offline rendering|PBRT · Sampling|https://pbr-book.org/4ed/Monte_Carlo_Integration/Improving_Efficiency
+Multiple importance sampling (MIS)|A renderer combines samples from several strategies and weights each contribution.|A polished crown under a small lamp benefits from sampling both the lamp and the reflective surface.
+Balance heuristic (MIS weighting)|Each strategy gains weight when it takes more samples or is more likely to generate that sample.|This limits the influence of a rare sample that another strategy finds easily.
+@Offline rendering|PBRT · Bidirectional methods|https://pbr-book.org/3ed-2018/Light_Transport_III_Bidirectional_Methods/Bidirectional_Path_Tracing
+Bidirectional path tracing (BDPT)|The renderer starts paths at lights and the camera, then connects visible points on both paths.|Light entering a chamber through a narrow opening can be easier to find from the light side.
+@Offline rendering|PBRT · Metropolis sampling|https://pbr-book.org/3ed-2018/Light_Transport_III_Bidirectional_Methods/Metropolis_Light_Transport
+Metropolis light transport (MLT)|The renderer explores changes to earlier light paths and favors paths that contribute more light.|Once it finds a difficult reflection, it can sample nearby paths that produce similar highlights.
+@Offline rendering|PBRT · Photon mapping|https://pbr-book.org/3ed-2018/Light_Transport_III_Bidirectional_Methods/Stochastic_Progressive_Photon_Mapping
+Photon mapping (photon density estimation)|The renderer traces particles from lights and estimates illumination from nearby particle hits.|A wide search radius smooths noise but can blur a sharp patch of sunlight.
+Stochastic progressive photon mapping (SPPM)|Repeated passes sample new camera paths and refine the light estimate from nearby photons.|The renderer can improve a cinematic frame without retaining every photon from earlier passes.
+@Offline rendering|Epic · Path Tracer|https://dev.epicgames.com/documentation/en-us/unreal-engine/path-tracer-in-unreal-engine
+Samples per pixel (SPP)|This count sets how many light samples contribute to a pixel.|More samples usually reduce grain but take longer to render.
+Bounce limit (Max Bounces)|This setting caps how many times a light path can scatter before it stops.|A low limit can leave an enclosed room too dark.
+Path intensity clamp (Max Path Intensity)|This limit reduces the contribution of unusually bright light paths.|It can suppress isolated bright specks but also weaken genuine highlights.
+Temporal sampling (Temporal Sample Count)|The renderer samples a scene at several instants within one output frame.|A fast arrow can leave a smooth motion trail in a cinematic shot.
+Image denoising (denoiser)|A filter estimates a cleaner image from noisy light samples.|Inspect fine carvings because a strong filter can erase small details.
+@Offline rendering|Epic · Cinematic output|https://dev.epicgames.com/documentation/en-us/unreal-engine/cinematic-render-settings-and-formats-in-unreal-engine
+Tiled rendering (High Resolution)|The renderer divides a large output image into smaller regions.|A studio can produce a large poster even when the complete image exceeds available graphics memory.
+OpenEXR image sequence (EXR sequence)|The renderer writes a separate high dynamic range image file for each frame.|An artist can adjust bright flames during color correction without losing as much highlight detail.
+@Engine systems|Epic · World Partition|https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine
+World Partition (Unreal Engine)|This system divides a persistent world into cells that load and unload with distance.|A long flight can cross several regions without keeping every village in memory.
+Streaming source (World Partition Streaming Source)|A position or volume tells the engine which nearby cells to load.|A temporary source at a destination can prepare the area before a teleport.
+Streaming radius (Loading Range)|This setting controls how far a streaming source reaches into the world.|A fast vehicle may need a longer range so buildings appear before it arrives.
+World Partition data layer (Data Layer)|A layer can change whether the engine loads objects within an active cell.|Designers can hide a ruined district until a story event changes the city.
+@Engine systems|Epic · Virtual textures|https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine
+Runtime virtual texturing (RVT)|The graphics processor creates and caches parts of a large texture on demand.|Terrain can combine paths, soil and vegetation without recalculating every material layer for each view.
+Streaming virtual texturing (SVT)|The engine loads required portions of prepared textures from storage.|A detailed mural can occupy less graphics memory when only a small section appears on screen.
+@Engine systems|Epic · Nanite|https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine
+Virtualized geometry (Nanite)|Unreal Engine streams groups of triangles and selects detail according to the camera view.|A distant tower can use fewer triangles while close shots reveal individual carvings.
+@Engine systems|Epic · Lumen|https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine
+Lumen surface cache (Surface Cache)|Unreal stores material and light information for quick access when a ray hits a surface.|Missing coverage can turn part of a reflection black.
+Surface capture card (Lumen Card)|A card represents a view from which Lumen captures a mesh’s surface properties.|A complex arch may need more views to cover its recesses.
+Global distance field (GDF)|The engine combines distance fields from many meshes into one scene representation.|A ray can cross a dense forest without checking every tree separately.
+@Engine systems|Godot · LightmapGI|https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html
+Baked lightmap (LightmapGI)|A texture stores illumination that the engine calculates before play.|A static hall can show soft bounced light on a phone, but later wall changes require a new bake.
+@Engine systems|Godot · VoxelGI|https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_voxel_gi.html
+Voxel global illumination (VoxelGI)|Godot uses a volume of small cells to calculate indirect light in real time.|A tight volume around a chamber preserves finer detail than one that covers the entire valley.
+@Engine systems|Godot · SDFGI|https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_sdfgi.html
+Signed distance field global illumination (SDFGI)|Godot estimates bounced light from fields that describe distances to scene surfaces.|Large generated worlds can use moving lights, but moving walls cannot block this indirect light in Godot.
+@Engine systems|Epic · Anti-aliasing|https://dev.epicgames.com/documentation/en-us/unreal-engine/anti-aliasing-and-upscaling-in-unreal-engine
+Fast approximate anti-aliasing (FXAA)|A filter detects high-contrast edges in one image and softens their jagged steps.|It suits modest hardware, though fine lines can soften too.
+Temporal anti-aliasing upsampling (TAAU)|The renderer combines samples from successive frames to smooth edges and increase output resolution.|Check a thin bowstring in motion because old samples can leave a faint trail.
+Temporal super resolution (TSR)|Unreal reconstructs a larger image from lower-resolution frames and their history.|The graphics processor can shade fewer pixels while retaining detail in the final image.
+@Physics alternatives|NVIDIA PhysX · Joints|https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/Joints.html
+Prismatic joint (slider)|Two bodies slide along one shared axis while their relative orientation stays fixed.|A portcullis can rise in its guides without twisting sideways.
+Spherical joint (ball-and-socket)|Two bodies share an attachment point but can turn relative to each other.|A suspended lantern can swing in several directions.
+Six-degree-of-freedom joint (D6 joint)|A joint lets the designer configure three directions of travel and three axes of rotation independently.|One joint can allow a platform to tilt while keeping its center fixed.
+Gear joint (PxGearJoint)|The solver couples the rotation of two hinges through a gear ratio.|A small crank can drive a larger wheel at a different speed.
+Rack and pinion joint (PxRackAndPinionJoint)|A gear ratio connects rotation at a hinge to straight travel along a slider.|The turn of a wheel determines how far a gate opens.
+Breakable joint (setBreakForce)|A connection fails when the required force or torque exceeds a threshold.|A chain can hold an empty cart but break under a heavy load.
+@Physics alternatives|NVIDIA PhysX · Articulations|https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/Articulations.html
+Reduced-coordinate articulation (PxArticulationReducedCoordinate)|A simulator derives linked body positions from the root pose and joint coordinates.|This keeps connected parts of a heavy crane together under load.
+Floating articulation (floating base)|The root of a linked mechanism can move and turn freely.|A ragdoll can tumble down steps with all its joints connected.
+Fixed-base articulation (fixed base)|The root of a mechanism stays attached to the world.|A mounted crane can swing a load without its pedestal drifting.
+Fixed tendon (PxArticulationFixedTendon)|A constraint couples joint coordinates across several links.|Two fingers of a mechanical gripper can close together.
+Spatial tendon (tendon attachment chain)|A tendon constrains distance along attachment points on a mechanism.|A cable can pass over several links and pull a joint as the mechanism bends.
+@Physics alternatives|SideFX · FLIP Solver|https://www.sidefx.com/docs/houdini/nodes/dop/flipsolver.html
+Fluid implicit particle method (FLIP)|Particles carry fluid motion between steps while a temporary grid handles pressure.|An artist can simulate a breaking wave for a cutscene with detailed splashes.
+Particle reseeding (Reseed Particles)|The solver adds particles in sparse cells and removes excess particles from crowded cells.|This helps keep a continuous liquid surface near moving obstacles.
+Courant–Friedrichs–Lewy condition (CFL condition)|In a fluid solver, this setting limits how far a particle can travel per substep.|Faster currents can require shorter steps to preserve collision detail.
+@Physics alternatives|Disney Animation · APIC|https://www.disneyanimation.com/publications/the-affine-particle-in-cell-method/
+Affine particle-in-cell method (APIC)|This transfer method tracks local velocity variation as particles exchange motion with a grid.|It can preserve swirls in a small pool while reducing surface noise.
+@Animation alternatives|Epic · Motion Matching|https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-matching-in-unreal-engine
+Motion matching (Pose Search)|The engine searches recorded poses for a close match to the character’s motion and intended route.|A runner can select an appropriate turn without a hand-built transition for each direction.
+Motion search configuration (Pose Search Schema)|The schema defines which movement features the engine compares and how much each feature counts.|A high weight on foot position can favor a pose with the correct foot planted.
+Motion library (Pose Search Database)|This asset holds the animation data available to a motion search.|A missing sharp turn can leave the engine with only wide turns to choose from.
+@Animation alternatives|Epic · IK retargeting|https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine
+Animation retargeting (IK Retargeter)|A rig transfers movement between characters with different proportions or skeletons.|A taller guard can reuse a shorter character’s walk without duplicating the animation work.
+Retargeting chain (Retarget Chain)|A named sequence of bones identifies a corresponding limb on two skeletons.|A character with an extra arm joint can still share a reach animation.
+Retargeting reference pose (Retarget Pose)|The source and destination rigs each use a starting pose to align the transfer.|A mismatch at the shoulders can make every transferred movement look awkward.
+@Animation alternatives|Epic · Blend Spaces|https://dev.epicgames.com/documentation/en-us/unreal-engine/blend-spaces-in-unreal-engine
+Animation blend space (Blend Space)|A graph mixes nearby animation samples according to one or two input values.|Speed and direction can select a smooth mixture of forward and sideways steps.
+Additive aim poses (Aim Offset)|The engine adds directional aiming poses to an existing body pose.|An archer can track a target overhead while the legs continue a run.
+@Animation alternatives|Epic · Root motion|https://dev.epicgames.com/documentation/en-us/unreal-engine/root-motion-in-unreal-engine
+Root motion (animation-driven movement)|Movement of the skeleton’s root in a clip drives the character through the world.|A lunge can carry the character forward in time with the planted foot.
+@Animation alternatives|Epic · Motion warping|https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-warping-in-unreal-engine
+Motion warping (root motion warping)|The engine adjusts a clip’s displacement or rotation to reach a target during a chosen interval.|One vault animation can end at several different ledge positions.
+@Animation alternatives|Epic · Montages|https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-montage-in-unreal-engine
+Animation montage (Montage)|An asset combines clips into sections that game logic can select during play.|A character can hold a bow draw, then release or lower the weapon on command.
+@Animation alternatives|Epic · Animation Notifies|https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-notifies-in-unreal-engine
+Animation event marker (Anim Notify)|A marker inside an animation clip triggers an event when playback reaches it.|Footstep sounds can follow foot contact even after a designer changes playback speed.
+@Animation alternatives|Epic · Sync Groups|https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-sync-groups-in-unreal-engine
+Animation synchronization group (Sync Group)|Related animation cycles follow a leader’s timing as their influence changes.|A walk and a run can agree on which foot hits the ground during a transition.
+@Navigation and AI|Godot · AStar3D|https://docs.godotengine.org/en/stable/classes/class_astar3d.html
+A-star path search (A*)|The search combines travel cost so far with an estimate of the remaining cost.|A patrol can find the cheapest route if the estimate never exceeds the actual remaining cost.
+@Navigation and AI|Godot · 3D navigation|https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_introduction_3d.html
+Navigation mesh (navmesh)|A set of polygons describes surfaces that a character can traverse.|A guard can cross an open courtyard without a designer placing a waypoint at every step.
+Navigation region (NavigationRegion3D)|A region contributes a section of walkable geometry to a navigation map.|Designers can disable one district while a gate blocks access.
+Navigation link (NavigationLink3D)|A link tells the pathfinder that an agent can travel between two separate positions.|The game still needs to move the character across the gap or up the ladder.
+@Navigation and AI|Godot · Route costs|https://docs.godotengine.org/en/stable/classes/class_navigationlink3d.html
+Link entry cost (enter_cost)|The route planner adds a fixed cost when a path enters a link.|The delay to board a ferry applies once, regardless of the crossing length.
+Link travel cost (travel_cost)|The route planner multiplies the distance along a link by this value.|A longer stone road may beat a shorter route through deep mud.
+@Navigation and AI|Maryland · Crowd navigation|https://gamma-web.iacs.umd.edu/RVO/
+Reciprocal velocity obstacles (RVO)|Moving agents choose velocities that avoid collisions while accounting for how their neighbors will react.|Two approaching groups can share the work of making room in a narrow lane.
+@Navigation and AI|Godot · NavigationAgent3D|https://docs.godotengine.org/en/stable/classes/class_navigationagent3d.html
+Avoidance mask (avoidance_mask)|A set of flags selects which agents and obstacles influence local steering.|Ground troops can ignore birds overhead when they choose a safe direction.
+Avoidance priority (avoidance_priority)|This value determines which agent yields more when two planned paths conflict.|A procession can keep its course as pedestrians step aside.
+@Navigation and AI|Epic · Behavior Trees|https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine
+Behavior tree (BT)|A branching set of decisions selects actions for a computer-controlled character.|A guard can switch from patrol to pursuit when a scout spots an intruder.
+AI blackboard (Blackboard)|Named values store facts that a behavior tree uses to choose actions.|Several decisions can consult the same last known target position.
+@Navigation and AI|Epic · Behavior nodes|https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-node-reference-in-unreal-engine
+Behavior tree decorator (conditional)|A condition attached to a node decides whether its branch may run.|A guard can attempt a ranged attack only while arrows remain.
+Behavior tree task (Task Node)|A leaf in the tree performs one action.|A patrol can reuse the same move action for several destinations.
+@Navigation and AI|Epic · Environment queries|https://dev.epicgames.com/documentation/en-us/unreal-engine/environment-query-system-in-unreal-engine
+Environment Query System (EQS)|Unreal generates candidates and tests them against conditions to select a suitable result.|An archer can compare nearby ledges for cover and a clear line of sight.
+@Navigation and AI|Epic · AI Perception|https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine
+AI hearing (AISense_Hearing)|A character detects reported noise events within its configured hearing range.|A guard can investigate a dropped shield even when a wall hides the player.
+@Multiplayer|Epic · Networking|https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine
+Server authority (authoritative server)|The server holds the game state that settles disagreements between connected players.|Two players who claim the same pickup need one final decision.
+State replication (replication)|The server sends changes to connected clients so they can maintain local copies of the world.|A broken bridge must also appear broken to players who arrive later.
+Dedicated server (NM_DedicatedServer)|A separate server runs the shared game without a local player.|The server can devote more resources to simulation and network traffic.
+Listen server (NM_ListenServer)|A player’s machine hosts the shared simulation and also runs that player’s game.|Small groups can start quickly, but the host can have a latency advantage.
+@Multiplayer|Epic · Remote calls|https://dev.epicgames.com/documentation/en-us/unreal-engine/remote-procedure-calls-in-unreal-engine
+Remote procedure call (RPC)|A machine asks another connected machine to run a function.|A client can request an attack while the server decides whether the action is valid.
+Multicast remote call (NetMulticast)|A server sends an event to itself and each connected client for which the actor matters.|Nearby players can hear an explosion without a separate call for each listener.
+@Multiplayer|Epic · Actor relevancy|https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-relevancy-in-unreal-engine
+Network relevancy (IsNetRelevantFor)|The server decides whether a game object matters to a particular connection.|Distant players can skip updates about a small object across the map.
+@Multiplayer|Epic · Dormancy|https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-network-dormancy-in-unreal-engine
+Network dormancy (NetDormancy)|The server temporarily omits an object from routine checks for changes.|A closed chest can stay dormant until the game wakes it before a player opens it.
+@Multiplayer|Godot · Message delivery|https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html
+Reliable delivery (reliable)|The sender retries unacknowledged messages and preserves their order.|Players need each turn in a board game to arrive in sequence.
+Unordered unreliable delivery (unreliable)|Messages can disappear or arrive in a different order, with no acknowledgment.|A distant spark can disappear without delaying the next effect.
+Ordered unreliable delivery (unreliable_ordered)|The receiver discards late packets once it accepts a newer packet from the same stream.|An old aim direction should not replace a newer one.
+@Multiplayer|Epic · Character movement|https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine
+Client-side prediction (client prediction)|The local game moves the player before the server confirms the input.|The player can feel a jump immediately despite network delay.
+Server correction (ClientAdjustPosition)|The server sends a corrected position when it disagrees with a client’s predicted movement.|The client can replay later inputs from that position to restore agreement.
+Network smoothing (movement smoothing)|The client softens visible jumps between movement updates from the server.|Other players can appear to run continuously even when position updates arrive several frames apart.
+@Multiplayer|Epic · Networked physics|https://dev.epicgames.com/documentation/en-us/unreal-engine/networked-physics-overview
+Physics resimulation (Resimulation Mode)|A client restores an earlier physics state, corrects it and simulates forward again.|A vehicle can recover from a disputed collision at the cost of extra memory and computation.
+@Camera direction|Epic · First person template|https://dev.epicgames.com/documentation/en-us/unreal-engine/first-person-template-in-unreal-engine
+First-person perspective|The view starts near the character’s eyes.|The first archery prototype used this view. The current game shows the full pose and the shot over Rama’s shoulder.
