@@ -16,10 +16,15 @@ Follow the gold marker to the watch fire. Your browser saves progress as you pla
 
 ## Three adventures
 
-| [Rama’s Bow](https://ramayan-game.pages.dev/#bow) | [Hanuman’s Leap](https://ramayan-game.pages.dev/#leap) | [Ram Setu](https://ramayan-game.pages.dev/#setu) |
-| :---: | :---: | :---: |
-| [![Rama aims his bow in the moonlight](src/art/bow.webp)](https://ramayan-game.pages.dev/#bow) | [![Hanuman flies toward a sun gate](src/art/leap.webp)](https://ramayan-game.pages.dev/#leap) | [![The stones of Ram Setu lead to Lanka](src/art/setu.webp)](https://ramayan-game.pages.dev/#setu) |
-| Hold to draw. Aim ahead of each fireball and release to defend the bridge. | Steer through the sun gates. Dive toward the waves and climb past the cliffs. | Turn the stones to make a path across the sea. Look for **राम** in gold. |
+<p align="center">
+  <a href="https://ramayan-game.pages.dev/#bow"><img src="src/art/bow.webp" width="32%" alt="Rama aims his bow in the moonlight"></a>
+  <a href="https://ramayan-game.pages.dev/#leap"><img src="src/art/leap.webp" width="32%" alt="Hanuman flies toward a sun gate"></a>
+  <a href="https://ramayan-game.pages.dev/#setu"><img src="src/art/setu.webp" width="32%" alt="The stones of Ram Setu lead to Lanka"></a>
+</p>
+
+- **[Rama’s Bow](https://ramayan-game.pages.dev/#bow)** · Hold to draw. Aim ahead of each fireball and release.
+- **[Hanuman’s Leap](https://ramayan-game.pages.dev/#leap)** · Fly through the sun gates. Dive to skim the waves.
+- **[Ram Setu](https://ramayan-game.pages.dev/#setu)** · Turn each stone until **राम** appears in gold.
 
 [Controls and story chapters](docs/playing.md) · [Archery comparison](https://ramayan-game.pages.dev/Rama-study.html) · [Interactive 3D guide](https://ramayan-game.pages.dev/3D-Guide.html)
 
